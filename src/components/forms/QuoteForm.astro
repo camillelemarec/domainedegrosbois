@@ -3,7 +3,8 @@
  * Formulaire de devis (visite ou privatisation).
  * Calcul et récapitulatif dans le navigateur : aucun envoi, aucun PDF, aucun paiement.
  */
-import { useTranslations, type Lang } from '@/lib/i18n';
+import { visitesFormulaire } from '@/data/scolaires';
+import { localizePath, useTranslations, type Lang } from '@/lib/i18n';
 
 interface EspaceOption { id: string; nom: string }
 interface Props {
@@ -14,7 +15,18 @@ interface Props {
 }
 const { contexte, espaces, intro, lang = 'fr' } = Astro.props;
 const t = useTranslations(lang);
-const defaultType = contexte === 'privatisation' ? 'privatisation' : 'visite-groupe';
+const query = Astro.url.searchParams;
+const requestedType = query.get('type');
+const visiteDemandee = query.get('visite') ?? '';
+const niveauDemande = query.get('niveau') ?? '';
+const typesVisite = new Set(['visite-individuelle', 'visite-groupe', 'visite-scolaire', 'visite-entreprise', 'privatisation']);
+const defaultType = requestedType && typesVisite.has(requestedType)
+  ? requestedType
+  : contexte === 'privatisation'
+    ? 'privatisation'
+    : 'visite-groupe';
+const schoolVisits = visitesFormulaire(lang);
+const visiteChoisie = schoolVisits.find((visite) => visite.id === visiteDemandee);
 const copy = {
   errReason: t('quote.errReason'),
   errVenue: t('quote.errVenue'),
@@ -58,17 +70,87 @@ const copy = {
   totalHt: t('quote.totalHt'),
   vat: t('quote.vat'),
   totalTtc: t('quote.totalTtc'),
+  submit: t('quote.submit'),
+  submitQuestion: t('quote.submitQuestion'),
+  noSend: t('quote.noSend'),
+  noSendQuestion: t('quote.noSendQuestion'),
+  asideTitle: t('quote.asideTitle'),
+  aside1: t('quote.aside1'),
+  aside2: t('quote.aside2'),
+  aside3: t('quote.aside3'),
+  asideTitleQuestion: t('quote.asideTitleQuestion'),
+  asideQuestion1: t('quote.asideQuestion1'),
+  asideQuestion2: t('quote.asideQuestion2'),
+  asideQuestion3: t('quote.asideQuestion3'),
+  labelAdults: t('quote.adults'),
+  labelChildren: t('quote.children'),
+  students: t('quote.students'),
+  accompanists: t('quote.accompanists'),
+  visitLang: t('quote.visitLang'),
+  groupLang: t('quote.groupLang'),
+  chooseOption: t('quote.chooseOption'),
+  errStructure: t('quote.errStructure'),
+  errAddress: t('quote.errAddress'),
+  errPostcode: t('quote.errPostcode'),
+  errCity: t('quote.errCity'),
+  errOnsiteName: t('quote.errOnsiteName'),
+  errOnsitePhone: t('quote.errOnsitePhone'),
+  errOnsiteEmail: t('quote.errOnsiteEmail'),
+  errLevel: t('quote.errLevel'),
+  errClass: t('quote.errClass'),
+  errClassCount: t('quote.errClassCount'),
+  errLocomotion: t('quote.errLocomotion'),
+  errVisit: t('quote.errVisit'),
+  errWorkshopChoice: t('quote.errWorkshopChoice'),
+  errWorkshop: t('quote.errWorkshop'),
+  errMeal: t('quote.errMeal'),
+  fieldStructure: t('quote.structure'),
+  fieldAddress: t('quote.billingStreet'),
+  fieldPostcode: t('quote.postalCode'),
+  fieldCity: t('quote.city'),
+  fieldOnsiteName: t('quote.onsiteName'),
+  fieldOnsitePhone: t('quote.onsitePhone'),
+  fieldOnsiteEmail: t('quote.onsiteEmail'),
+  fieldLevel: t('quote.level'),
+  fieldClass: t('quote.className'),
+  fieldClassCount: t('quote.classCount'),
+  fieldLocomotion: t('quote.locomotion'),
+  fieldVisit: t('quote.visitWish'),
+  fieldWorkshopChoice: t('quote.workshopQuestion'),
+  fieldWorkshop: t('quote.workshop'),
+  fieldMeal: t('quote.meal'),
+  labelStructure: t('quote.structure'),
+  labelBilling: t('quote.billing'),
+  labelOnsite: t('quote.onsiteTitle'),
+  labelLevel: t('quote.level'),
+  labelClass: t('quote.className'),
+  labelClassCount: t('quote.classCount'),
+  labelLocomotion: t('quote.locomotion'),
+  labelVisit: t('quote.visitWish'),
+  labelWorkshop: t('quote.workshop'),
+  labelMeal: t('quote.meal'),
+  labelLang: t('quote.visitLang'),
+  no: t('quote.no'),
 };
+const schoolHref = localizePath('/visiter/scolaires/', lang);
+const spacesHome = localizePath('/#privatiser', lang);
+const spaceBase = localizePath('/privatiser/espaces/', lang);
 ---
 
 <div class="section">
   <div class="container-site grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
     <div>
-      <p class="badge badge-provisional">{t('quote.provisionalRates')}</p>
+      <p id="quote-provisional-badge" class="badge badge-provisional">{t('quote.provisionalRates')}</p>
       <h1 class="mt-3">{contexte === 'privatisation' ? t('quote.titlePrivatize') : t('quote.titleVisit')}</h1>
       <p class="section-lead mt-3">{intro}</p>
 
-      <form id="quote-form" class="mt-8 space-y-10" novalidate>
+      <form
+        id="quote-form"
+        class="mt-8 space-y-10"
+        novalidate
+        data-spaces-home={spacesHome}
+        data-space-base={spaceBase}
+      >
         <fieldset class="space-y-3">
           <legend class="font-display text-2xl text-bleu">{t('quote.reason')} <span class="text-brique">*</span></legend>
           <div class="grid gap-3 sm:grid-cols-2">
@@ -97,6 +179,9 @@ const copy = {
                 <option value="privatisation" selected={defaultType === 'privatisation'}>{t('quote.typeHire')}</option>
               </select>
             </label>
+            <p id="quote-hire-link" class="md:col-span-2" hidden={defaultType !== 'privatisation'}>
+              <a id="quote-hire-anchor" href={spacesHome} class="font-semibold text-bleu underline underline-offset-4">{t('quote.hireLink')}</a>
+            </p>
             <label class="field md:col-span-2" id="quote-espace-field" hidden={defaultType !== 'privatisation'}>
               <span class="field-label">{t('quote.venue')} <span class="text-brique">*</span></span>
               <select class="select" name="espace" id="quote-espace">
@@ -105,44 +190,177 @@ const copy = {
               </select>
               <span id="erreur-espace" class="field-error" hidden></span>
             </label>
-            <label class="field">
-              <span class="field-label">{t('quote.date')} <span class="text-brique">*</span></span>
-              <input class="input" type="date" name="date" id="quote-date" />
-              <span id="erreur-date" class="field-error" hidden></span>
-            </label>
-            <label class="choice-card self-end">
-              <input class="checkbox" type="checkbox" name="flexible" />
-              <span class="text-sm text-nuit">{t('quote.flexible')}</span>
-            </label>
-            <label class="field">
-              <span class="field-label">{t('quote.startTime')}</span>
-              <input class="input" type="time" name="heureDebut" value="10:00" />
-            </label>
-            <label class="field">
-              <span class="field-label">{t('quote.endTime')}</span>
-              <input class="input" type="time" name="heureFin" value="17:00" />
-            </label>
-            <label class="field">
-              <span class="field-label">{t('quote.adults')} <span class="text-brique">*</span></span>
-              <input class="input" type="number" name="adultes" id="quote-adultes" min="0" step="1" value="10" inputmode="numeric" />
-            </label>
-            <label class="field">
-              <span class="field-label">{t('quote.children')}</span>
-              <input class="input" type="number" name="enfants" id="quote-enfants" min="0" step="1" value="0" inputmode="numeric" />
-            </label>
-            <p id="erreur-participants" class="field-error md:col-span-2" hidden></p>
             <label class="field md:col-span-2">
-              <span class="field-label">{t('quote.visitLang')}</span>
-              <select class="select" name="langue">
+              <span class="field-label" id="quote-label-langue">{t('quote.visitLang')}</span>
+              <select class="select" name="langue" id="quote-langue">
                 <option value="fr" selected>{t('quote.french')}</option>
                 <option value="en">{t('quote.englishRequest')}</option>
               </select>
             </label>
           </div>
-          <div class="grid gap-3">
-            <label class="choice-card"><input class="checkbox" type="checkbox" name="guide" /><span class="text-sm">{t('quote.guide')}</span></label>
-            <label class="choice-card"><input class="checkbox" type="checkbox" name="livret" /><span class="text-sm">{t('quote.booklet')}</span></label>
-            <label class="choice-card"><input class="checkbox" type="checkbox" name="restauration" /><span class="text-sm">{t('quote.catering')}</span></label>
+          <div id="quote-booking-fields" class="space-y-4">
+            <div class="grid gap-4 md:grid-cols-2">
+              <label class="field">
+                <span class="field-label">{t('quote.date')} <span class="text-brique">*</span></span>
+                <input class="input" type="date" name="date" id="quote-date" />
+                <span id="erreur-date" class="field-error" hidden></span>
+              </label>
+              <label class="choice-card self-end">
+                <input class="checkbox" type="checkbox" name="flexible" />
+                <span class="text-sm text-nuit">{t('quote.flexible')}</span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.startTime')}</span>
+                <input class="input" type="time" name="heureDebut" value="10:00" />
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.endTime')}</span>
+                <input class="input" type="time" name="heureFin" value="17:00" />
+              </label>
+              <label class="field">
+                <span class="field-label"><span id="quote-label-adultes">{t('quote.adults')}</span> <span class="text-brique">*</span></span>
+                <input class="input" type="number" name="adultes" id="quote-adultes" min="0" step="1" value="10" inputmode="numeric" />
+              </label>
+              <label class="field">
+                <span class="field-label" id="quote-label-enfants">{t('quote.children')}</span>
+                <input class="input" type="number" name="enfants" id="quote-enfants" min="0" step="1" value="0" inputmode="numeric" />
+              </label>
+              <p id="erreur-participants" class="field-error md:col-span-2" hidden></p>
+            </div>
+            <div class="grid gap-3">
+              <label class="choice-card"><input class="checkbox" type="checkbox" name="guide" /><span class="text-sm">{t('quote.guide')}</span></label>
+              <label class="choice-card"><input class="checkbox" type="checkbox" name="livret" /><span class="text-sm">{t('quote.booklet')}</span></label>
+              <label class="choice-card"><input class="checkbox" type="checkbox" name="restauration" /><span class="text-sm">{t('quote.catering')}</span></label>
+            </div>
+          </div>
+          <div id="quote-school" class="space-y-4" hidden={defaultType !== 'visite-scolaire'}>
+            <p>
+              <a href={schoolHref} class="font-semibold text-bleu underline underline-offset-4">{t('quote.schoolLink')}</a>
+            </p>
+            <div class="grid gap-4 md:grid-cols-2">
+              <label class="field md:col-span-2">
+                <span class="field-label">{t('quote.structure')} <span class="text-brique">*</span></span>
+                <input class="input" name="structure" id="quote-structure" autocomplete="organization" />
+                <span id="erreur-structure" class="field-error" hidden></span>
+              </label>
+              <label class="field md:col-span-2">
+                <span class="field-label">{t('quote.billingStreet')} <span class="text-brique">*</span></span>
+                <input class="input" name="adresseFacturation" id="quote-adresse" autocomplete="billing street-address" />
+                <span id="erreur-adresse" class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.postalCode')} <span class="text-brique">*</span></span>
+                <input class="input" name="codePostal" id="quote-cp" inputmode="numeric" autocomplete="billing postal-code" />
+                <span id="erreur-cp" class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.city')} <span class="text-brique">*</span></span>
+                <input class="input" name="ville" id="quote-ville" autocomplete="billing address-level2" />
+                <span id="erreur-ville" class="field-error" hidden></span>
+              </label>
+              <p class="font-display text-xl text-bleu md:col-span-2">{t('quote.onsiteTitle')}</p>
+              <label class="field md:col-span-2">
+                <span class="field-label">{t('quote.onsiteName')} <span class="text-brique">*</span></span>
+                <input class="input" name="surplaceNom" id="quote-surplace-nom" autocomplete="name" />
+                <span id="erreur-surplace-nom" class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.onsitePhone')} <span class="text-brique">*</span></span>
+                <input class="input" type="tel" name="surplaceTel" id="quote-surplace-tel" autocomplete="tel" />
+                <span id="erreur-surplace-tel" class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.onsiteEmail')} <span class="text-brique">*</span></span>
+                <input class="input" type="email" name="surplaceEmail" id="quote-surplace-email" autocomplete="email" />
+                <span id="erreur-surplace-email" class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.level')} <span class="text-brique">*</span></span>
+                <select class="select" name="niveau" id="quote-niveau">
+                  <option value="">{t('quote.chooseOption')}</option>
+                  <option value="maternelle" selected={niveauDemande === 'maternelle'}>{t('quote.levelNursery')}</option>
+                  <option value="primaire" selected={niveauDemande === 'primaire'}>{t('quote.levelPrimary')}</option>
+                  <option value="college" selected={niveauDemande === 'college'}>{t('quote.levelMiddle')}</option>
+                  <option value="lycee" selected={niveauDemande === 'lycee'}>{t('quote.levelHigh')}</option>
+                </select>
+                <span id="erreur-niveau" class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.className')} <span class="text-brique">*</span></span>
+                <input class="input" name="classe" id="quote-classe" />
+                <span id="erreur-classe" class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.classCount')} <span class="text-brique">*</span></span>
+                <input class="input" type="number" name="nbClasses" id="quote-nb-classes" min="1" step="1" inputmode="numeric" />
+                <span id="erreur-nb-classes" class="field-error" hidden></span>
+              </label>
+              <label class="field">
+                <span class="field-label">{t('quote.locomotion')} <span class="text-brique">*</span></span>
+                <select class="select" name="locomotion" id="quote-locomotion">
+                  <option value="">{t('quote.chooseOption')}</option>
+                  <option value="autocar">{t('quote.locoCoach')}</option>
+                  <option value="voiture">{t('quote.locoCar')}</option>
+                  <option value="transports">{t('quote.locoTransit')}</option>
+                  <option value="pied">{t('quote.locoFoot')}</option>
+                  <option value="autre">{t('quote.locoOther')}</option>
+                </select>
+                <span id="erreur-locomotion" class="field-error" hidden></span>
+              </label>
+              <label class="field md:col-span-2">
+                <span class="field-label">{t('quote.visitWish')} <span class="text-brique">*</span></span>
+                <select class="select" name="visite" id="quote-visite">
+                  <option value="">{t('quote.chooseOption')}</option>
+                  {schoolVisits.map((visite) => (
+                    <option value={visite.id} selected={visite.id === visiteDemandee}>{visite.label}</option>
+                  ))}
+                </select>
+                <span id="erreur-visite" class="field-error" hidden></span>
+              </label>
+              <fieldset class="md:col-span-2 space-y-3" id="quote-atelier-block" hidden={!visiteChoisie?.ateliers.length}>
+                <legend class="field-label">{t('quote.workshopQuestion')} <span class="text-brique">*</span></legend>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <label class="choice-card">
+                    <input class="checkbox" type="radio" name="atelier" value="oui" />
+                    <span class="text-sm font-semibold">{t('quote.yes')}</span>
+                  </label>
+                  <label class="choice-card">
+                    <input class="checkbox" type="radio" name="atelier" value="non" />
+                    <span class="text-sm font-semibold">{t('quote.no')}</span>
+                  </label>
+                </div>
+                <span id="erreur-atelier" class="field-error" hidden></span>
+                <label class="field" id="quote-atelier-choix-field" hidden>
+                  <span class="field-label">{t('quote.workshop')} <span class="text-brique">*</span></span>
+                  <select class="select" name="atelierChoix" id="quote-atelier-choix">
+                    <option value="">{t('quote.chooseOption')}</option>
+                    {(visiteChoisie?.ateliers ?? []).map((atelier) => (
+                      <option value={atelier.id}>{atelier.label}</option>
+                    ))}
+                  </select>
+                  <span id="erreur-atelier-choix" class="field-error" hidden></span>
+                </label>
+              </fieldset>
+              <fieldset class="md:col-span-2 space-y-3">
+                <legend class="field-label">{t('quote.meal')} <span class="text-brique">*</span></legend>
+                <div class="grid gap-3">
+                  <label class="choice-card">
+                    <input class="checkbox" type="radio" name="repas" value="afasec" />
+                    <span class="text-sm">{t('quote.mealAfasec')}</span>
+                  </label>
+                  <label class="choice-card">
+                    <input class="checkbox" type="radio" name="repas" value="pique-nique" />
+                    <span class="text-sm">{t('quote.mealPicnic')}</span>
+                  </label>
+                  <label class="choice-card">
+                    <input class="checkbox" type="radio" name="repas" value="aucun" />
+                    <span class="text-sm">{t('quote.mealNone')}</span>
+                  </label>
+                </div>
+                <p id="quote-afasec-hint" class="field-hint" hidden>{t('quote.mealAfasecHint')}</p>
+                <span id="erreur-repas" class="field-error" hidden></span>
+              </fieldset>
+            </div>
           </div>
         </fieldset>
 
@@ -169,7 +387,7 @@ const copy = {
               <input class="input" type="tel" name="telephone" id="quote-telephone" autocomplete="tel" />
               <span id="erreur-telephone" class="field-error" hidden></span>
             </label>
-            <div class="md:col-span-2 grid gap-3 sm:grid-cols-2">
+            <div id="quote-org-fields" class="md:col-span-2 grid gap-3 sm:grid-cols-2">
               <label class="choice-card">
                 <input class="checkbox" type="radio" name="organisation" value="particulier" checked />
                 <span class="text-sm font-semibold">{t('quote.individual')}</span>
@@ -183,7 +401,7 @@ const copy = {
               <span class="field-label">{t('quote.companyName')}</span>
               <input class="input" name="raisonSociale" autocomplete="organization" />
             </label>
-            <label class="field">
+            <label class="field" id="quote-billing-field">
               <span class="field-label">{t('quote.billing')}</span>
               <input class="input" name="facturation" autocomplete="billing street-address" />
               <span class="field-hint">{t('quote.billingHint')}</span>
@@ -208,8 +426,8 @@ const copy = {
 
         <div id="quote-summary-error" class="rounded-md border border-erreur/40 bg-white p-4 text-sm text-erreur" role="alert" tabindex="-1" hidden></div>
 
-        <button type="submit" class="btn btn-cta btn-lg">{t('quote.submit')}</button>
-        <p class="text-sm text-ardoise">{t('quote.noSend')}</p>
+        <button type="submit" class="btn btn-cta btn-lg" id="quote-submit">{t('quote.submit')}</button>
+        <p class="text-sm text-ardoise" id="quote-nosend">{t('quote.noSend')}</p>
       </form>
 
       <div id="quote-result" class="mt-2 scroll-mt-28" hidden>
@@ -238,17 +456,18 @@ const copy = {
     </div>
 
     <aside class="rounded-md border border-bleu-clair bg-gris-clair p-5 text-sm text-ardoise lg:sticky lg:top-28">
-      <h2 class="font-display text-xl text-bleu">{t('quote.asideTitle')}</h2>
+      <h2 class="font-display text-xl text-bleu" id="quote-aside-title">{t('quote.asideTitle')}</h2>
       <ul class="mt-3 list-disc space-y-2 pl-4">
-        <li>{t('quote.aside1')}</li>
-        <li>{t('quote.aside2')}</li>
-        <li>{t('quote.aside3')}</li>
+        <li id="quote-aside-1">{t('quote.aside1')}</li>
+        <li id="quote-aside-2">{t('quote.aside2')}</li>
+        <li id="quote-aside-3">{t('quote.aside3')}</li>
       </ul>
     </aside>
   </div>
 </div>
 
 <script type="application/json" id="quote-copy" set:html={JSON.stringify(copy)} />
+<script type="application/json" id="quote-school-catalog" set:html={JSON.stringify(schoolVisits)} />
 
 <script>
   import { computeQuote, formatEuros, type QuoteInput, type TypeDemande } from '@/lib/quote';
@@ -272,25 +491,121 @@ const copy = {
   if (espaceParam && espaceSelect.querySelector(`option[value="${CSS.escape(espaceParam)}"]`)) {
     typeSelect.value = 'privatisation';
     espaceSelect.value = espaceParam;
+  } else {
+    const typeParam = params.get('type');
+    if (typeParam && typeSelect.querySelector(`option[value="${CSS.escape(typeParam)}"]`)) {
+      typeSelect.value = typeParam;
+    }
   }
+
+  type CatalogItem = { id: string; label: string };
+  type VisitItem = { id: string; label: string; ateliers: CatalogItem[] };
+  const visits = JSON.parse(document.getElementById('quote-school-catalog')?.textContent || '[]') as VisitItem[];
 
   const orgRadios = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="organisation"]'));
   const raisonField = document.querySelector<HTMLElement>('#quote-raison-field');
-
-  function toggleEspace() {
-    const show = typeSelect.value === 'privatisation';
-    espaceField.hidden = !show;
+  const bookingFields = document.getElementById('quote-booking-fields');
+  const schoolBlock = document.getElementById('quote-school');
+  const hireLink = document.getElementById('quote-hire-link');
+  const hireAnchor = document.querySelector<HTMLAnchorElement>('#quote-hire-anchor');
+  const orgFields = document.getElementById('quote-org-fields');
+  const billingField = document.getElementById('quote-billing-field');
+  const niveauSelect = document.querySelector<HTMLSelectElement>('#quote-niveau');
+  const visiteSelect = document.querySelector<HTMLSelectElement>('#quote-visite');
+  const atelierBlock = document.getElementById('quote-atelier-block');
+  const atelierChoixField = document.getElementById('quote-atelier-choix-field');
+  const atelierChoix = document.querySelector<HTMLSelectElement>('#quote-atelier-choix');
+  if (!bookingFields || !schoolBlock || !hireLink || !hireAnchor || !orgFields || !billingField || !niveauSelect || !visiteSelect || !atelierBlock || !atelierChoixField || !atelierChoix) {
+    throw new Error('formulaire incomplet');
   }
-  function toggleRaison() {
-    const org = orgRadios.find((radio) => radio.checked)?.value;
-    if (raisonField) raisonField.hidden = org !== 'organisation';
-  }
-  typeSelect.addEventListener('change', toggleEspace);
-  orgRadios.forEach((radio) => radio.addEventListener('change', toggleRaison));
-  toggleEspace();
-  toggleRaison();
 
-  const errorIds = ['motif', 'espace', 'date', 'participants', 'prenom', 'nom', 'email', 'telephone', 'message', 'rgpd'] as const;
+  function isInfo(): boolean {
+    return value('motif') === 'renseignement';
+  }
+  function isSchool(): boolean {
+    return !isInfo() && typeSelect.value === 'visite-scolaire';
+  }
+
+  function fillSelect(select: HTMLSelectElement, items: CatalogItem[]) {
+    const current = select.value;
+    select.replaceChildren();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = copy.chooseOption;
+    select.append(placeholder);
+    for (const item of items) {
+      const option = document.createElement('option');
+      option.value = item.id;
+      option.textContent = item.label;
+      select.append(option);
+    }
+    if (items.some((item) => item.id === current)) select.value = current;
+  }
+
+  function syncSchoolLists() {
+    const visit = visits.find((item) => item.id === visiteSelect.value);
+    const ateliers = visit?.ateliers ?? [];
+    fillSelect(atelierChoix, ateliers);
+    atelierBlock.hidden = ateliers.length === 0;
+    atelierChoixField.hidden = ateliers.length === 0 || value('atelier') !== 'oui';
+  }
+
+  function syncForm() {
+    const info = isInfo();
+    const school = isSchool();
+    const hire = typeSelect.value === 'privatisation';
+    bookingFields.hidden = info;
+    schoolBlock.hidden = !school;
+    espaceField.hidden = info || !hire;
+    hireLink.hidden = !hire;
+    orgFields.hidden = school;
+    billingField.hidden = school;
+    raisonField && (raisonField.hidden = school || orgRadios.find((radio) => radio.checked)?.value !== 'organisation');
+    const labelAdultes = document.getElementById('quote-label-adultes');
+    const labelEnfants = document.getElementById('quote-label-enfants');
+    const labelLangue = document.getElementById('quote-label-langue');
+    if (labelAdultes) labelAdultes.textContent = school ? copy.accompanists : copy.labelAdults;
+    if (labelEnfants) labelEnfants.textContent = school ? copy.students : copy.labelChildren;
+    if (labelLangue) labelLangue.textContent = school ? copy.groupLang : copy.visitLang;
+    const badge = document.getElementById('quote-provisional-badge');
+    const submitBtn = document.getElementById('quote-submit');
+    const nosend = document.getElementById('quote-nosend');
+    const asideTitle = document.getElementById('quote-aside-title');
+    const aside1 = document.getElementById('quote-aside-1');
+    const aside2 = document.getElementById('quote-aside-2');
+    const aside3 = document.getElementById('quote-aside-3');
+    if (badge) badge.hidden = info;
+    if (submitBtn) submitBtn.textContent = info ? copy.submitQuestion : copy.submit;
+    if (nosend) nosend.textContent = info ? copy.noSendQuestion : copy.noSend;
+    if (asideTitle) asideTitle.textContent = info ? copy.asideTitleQuestion : copy.asideTitle;
+    if (aside1) aside1.textContent = info ? copy.asideQuestion1 : copy.aside1;
+    if (aside2) aside2.textContent = info ? copy.asideQuestion2 : copy.aside2;
+    if (aside3) aside3.textContent = info ? copy.asideQuestion3 : copy.aside3;
+    const id = espaceSelect.value;
+    hireAnchor.href = !espaceField.hidden && id ? `${form.dataset.spaceBase ?? ''}${id}/` : (form.dataset.spacesHome ?? hireAnchor.href);
+    syncSchoolLists();
+    const afasec = document.getElementById('quote-afasec-hint');
+    if (afasec) afasec.hidden = !school || value('repas') !== 'afasec';
+  }
+
+  form.querySelectorAll('input[name="motif"]').forEach((input) => input.addEventListener('change', syncForm));
+  typeSelect.addEventListener('change', syncForm);
+  espaceSelect.addEventListener('change', syncForm);
+  niveauSelect.addEventListener('change', syncForm);
+  visiteSelect.addEventListener('change', syncForm);
+  form.querySelectorAll('input[name="atelier"], input[name="repas"]').forEach((input) => input.addEventListener('change', syncForm));
+  orgRadios.forEach((radio) => radio.addEventListener('change', syncForm));
+  const niveauParam = params.get('niveau');
+  if (niveauParam && niveauSelect.querySelector(`option[value="${CSS.escape(niveauParam)}"]`)) {
+    niveauSelect.value = niveauParam;
+  }
+  const visiteParam = params.get('visite');
+  if (visiteParam && visiteSelect.querySelector(`option[value="${CSS.escape(visiteParam)}"]`)) {
+    visiteSelect.value = visiteParam;
+  }
+  syncForm();
+
+  const errorIds = ['motif', 'espace', 'date', 'participants', 'prenom', 'nom', 'email', 'telephone', 'message', 'rgpd', 'structure', 'adresse', 'cp', 'ville', 'surplace-nom', 'surplace-tel', 'surplace-email', 'niveau', 'classe', 'nb-classes', 'locomotion', 'visite', 'atelier', 'atelier-choix', 'repas'] as const;
 
   function clearErrors() {
     for (const id of errorIds) {
@@ -379,6 +694,27 @@ const copy = {
       showError('message', copy.errMessage);
       errors.push(copy.fieldMessage);
     }
+    const school = isSchool();
+    if (school) {
+      if (value('structure').length < 2) { showError('structure', copy.errStructure); errors.push(copy.fieldStructure); }
+      if (value('adresseFacturation').length < 2) { showError('adresse', copy.errAddress); errors.push(copy.fieldAddress); }
+      if (value('codePostal').length < 4) { showError('cp', copy.errPostcode); errors.push(copy.fieldPostcode); }
+      if (value('ville').length < 2) { showError('ville', copy.errCity); errors.push(copy.fieldCity); }
+      if (value('surplaceNom').length < 2) { showError('surplace-nom', copy.errOnsiteName); errors.push(copy.fieldOnsiteName); }
+      if (value('surplaceTel').replace(/\D/g, '').length < 8) { showError('surplace-tel', copy.errOnsitePhone); errors.push(copy.fieldOnsitePhone); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('surplaceEmail'))) { showError('surplace-email', copy.errOnsiteEmail); errors.push(copy.fieldOnsiteEmail); }
+      if (!niveauSelect.value) { showError('niveau', copy.errLevel); errors.push(copy.fieldLevel); }
+      if (value('classe').length < 1) { showError('classe', copy.errClass); errors.push(copy.fieldClass); }
+      const nbClasses = Number(value('nbClasses'));
+      if (!Number.isFinite(nbClasses) || nbClasses < 1) { showError('nb-classes', copy.errClassCount); errors.push(copy.fieldClassCount); }
+      if (!value('locomotion')) { showError('locomotion', copy.errLocomotion); errors.push(copy.fieldLocomotion); }
+      if (!value('visite')) { showError('visite', copy.errVisit); errors.push(copy.fieldVisit); }
+      const atelierPropose = !atelierBlock.hidden;
+      const atelier = value('atelier');
+      if (atelierPropose && atelier !== 'oui' && atelier !== 'non') { showError('atelier', copy.errWorkshopChoice); errors.push(copy.fieldWorkshopChoice); }
+      if (atelierPropose && atelier === 'oui' && !value('atelierChoix')) { showError('atelier-choix', copy.errWorkshop); errors.push(copy.fieldWorkshop); }
+      if (!value('repas')) { showError('repas', copy.errMeal); errors.push(copy.fieldMeal); }
+    }
     if (!form.querySelector<HTMLInputElement>('#quote-rgpd')?.checked) {
       showError('rgpd', copy.errConsent);
       errors.push(copy.fieldConsent);
@@ -426,10 +762,13 @@ const copy = {
       : copy.dateUnknown;
     const person = `${prenom} ${nom}`;
 
+    const langueLabel = document.querySelector<HTMLSelectElement>('#quote-langue')?.selectedOptions[0]?.textContent?.trim() ?? '';
     if (!quote) {
       title.textContent = copy.infoReady;
       lead.textContent = fill(copy.infoLead, { name: person });
       addMeta(copy.reason, copy.info);
+      addMeta(copy.project, typeNom);
+      if (langueLabel) addMeta(copy.labelLang, langueLabel);
       addMeta(copy.contact, `${person}, ${email}, ${telephone}`);
       if (message) addMeta(copy.message, message);
       tableWrap.hidden = true;
@@ -444,10 +783,31 @@ const copy = {
       addMeta(copy.project, type === 'privatisation' ? espaceNom : typeNom);
       addMeta(copy.date, `${dateLabel}${checked('flexible') ? ` (${copy.flexibleShort})` : ''}`);
       addMeta(copy.schedule, `${value('heureDebut') || '-'} – ${value('heureFin') || '-'}`);
-      addMeta(copy.adults, fill(copy.participantsLine, { adults: adultes, children: enfants }));
+      if (school) {
+        addMeta(copy.students, String(enfants));
+        addMeta(copy.accompanists, String(adultes));
+      } else {
+        addMeta(copy.adults, fill(copy.participantsLine, { adults: adultes, children: enfants }));
+      }
+      if (langueLabel) addMeta(school ? copy.groupLang : copy.labelLang, langueLabel);
       addMeta(copy.contact, `${person}, ${email}`);
-      if (value('raisonSociale')) addMeta(copy.organisation, value('raisonSociale'));
-      if (value('facturation')) addMeta(copy.billing, value('facturation'));
+      if (!school && raisonField && !raisonField.hidden && value('raisonSociale')) addMeta(copy.organisation, value('raisonSociale'));
+      if (!school && billingField && !billingField.hidden && value('facturation')) addMeta(copy.billing, value('facturation'));
+      if (school) {
+        addMeta(copy.labelStructure, value('structure'));
+        addMeta(copy.labelBilling, `${value('adresseFacturation')}, ${value('codePostal')} ${value('ville')}`);
+        addMeta(copy.labelOnsite, `${value('surplaceNom')}, ${value('surplaceEmail')}, ${value('surplaceTel')}`);
+        addMeta(copy.labelLevel, niveauSelect.selectedOptions[0]?.textContent?.trim() ?? '');
+        addMeta(copy.labelClass, value('classe'));
+        addMeta(copy.labelClassCount, value('nbClasses'));
+        addMeta(copy.labelLocomotion, document.querySelector<HTMLSelectElement>('#quote-locomotion')?.selectedOptions[0]?.textContent?.trim() ?? '');
+        addMeta(copy.labelVisit, visiteSelect.selectedOptions[0]?.textContent?.trim() ?? '');
+        if (!atelierBlock.hidden) {
+          const atelier = value('atelier');
+          addMeta(copy.labelWorkshop, atelier === 'oui' ? (atelierChoix.selectedOptions[0]?.textContent?.trim() ?? '') : copy.no);
+        }
+        addMeta(copy.labelMeal, form.querySelector<HTMLInputElement>('input[name="repas"]:checked')?.parentElement?.textContent?.trim() ?? '');
+      }
       for (const row of quote.lignes) {
         const tr = document.createElement('tr');
         tr.className = 'border-b border-bleu-clair';

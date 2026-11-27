@@ -1,0 +1,14 @@
+---
+import SchoolActivity from '@/components/school/SchoolActivity.astro';
+import { activites, type Activite } from '@/data/scolaires';
+import type { Lang } from '@/lib/i18n';
+
+export function getStaticPaths() {
+  return activites.map((activite) => ({ params: { slug: activite.id }, props: { activite } }));
+}
+
+interface Props { activite: Activite; lang?: Lang }
+const { activite, lang = 'fr' } = Astro.props;
+---
+
+<SchoolActivity activite={activite} lang={lang} />

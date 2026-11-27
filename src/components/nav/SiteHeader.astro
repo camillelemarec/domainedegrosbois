@@ -3,7 +3,7 @@
  * Header global (p.9, p.10 ; benchmark enseignements 1 et 2) :
  * barre principale sticky avec logo (lien accueil), 6 onglets à sous-menus,
  * recherche et DOUBLE CTA permanent
- * « Billetterie » / « Privatiser ». Téléphone et tablette : logo, Billetterie, burger ;
+ * « Billetterie » / « Réserver ». Téléphone et tablette : logo, Billetterie, burger ;
  * le panneau reprend les deux CTA en tête. L’ordinateur (pointeur fin, large écran)
  * conserve la barre actuelle.
  */
@@ -115,7 +115,7 @@ const isActive = (item: (typeof navigation.main)[number]) => {
         <span class="header-cta-label">{t('header.tickets')}</span>
       </a>
       <a href={l('/privatiser/demande-de-devis/')} class="header-devis btn btn-cta hidden" data-cta="devis">
-        {t('nav.privatiser')}
+        {t('header.reserve')}
       </a>
       <LangFlag lang={lang} />
       <button
@@ -218,7 +218,7 @@ const isActive = (item: (typeof navigation.main)[number]) => {
   [data-nav-item].is-open [data-nav-toggle] { background: rgb(255 255 255 / 0.16); }
   .mobile-menu.is-open { display: flex; }
   .site-header.is-menu-open { z-index: 70; }
-  /* Ordinateur : même barre qu’avant (nav, Privatiser, pas de burger). */
+  /* Ordinateur : même barre qu’avant (nav, Réserver, pas de burger). */
   @media (min-width: 64rem) and (pointer: fine) {
     .main-nav { display: flex !important; }
     .header-devis { display: inline-flex !important; }

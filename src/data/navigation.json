@@ -27,7 +27,7 @@
         { "fr": "Agenda & billetterie", "en": "Events & tickets", "href": "/agenda/" },
         { "fr": "Visiteurs individuels", "en": "Individual visitors", "href": "" },
         { "fr": "Groupes adultes", "en": "Adult groups", "href": "" },
-        { "fr": "Scolaires & enfants", "en": "Schools & children", "href": "" },
+        { "fr": "Scolaires & enfants", "en": "Schools & children", "href": "/visiter/scolaires/" },
         { "fr": "Entreprises & team-building", "en": "Companies & team-building", "href": "" },
         { "fr": "Réserver une visite", "en": "Book a visit", "href": "/visiter/reserver/", "cta": true }
       ]

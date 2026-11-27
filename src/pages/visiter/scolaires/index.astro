@@ -1,0 +1,9 @@
+---
+import SchoolHub from '@/components/school/SchoolHub.astro';
+import type { Lang } from '@/lib/i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'fr' } = Astro.props;
+---
+
+<SchoolHub lang={lang} />

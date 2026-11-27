@@ -1,0 +1,126 @@
+---
+/**
+ * Fiche d’une visite scolaire.
+ * Gabarit WordPress visé : page enfant de Scolaires, ou single d’un type « visite ».
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/nav/Breadcrumb.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SchoolCard from '@/components/school/SchoolCard.astro';
+import { activitesLiees, formatTarif, reservationPath, type Activite } from '@/data/scolaires';
+import { localizePath, pick, useTranslations, type Lang } from '@/lib/i18n';
+
+interface Props { activite: Activite; lang?: Lang }
+const { activite, lang = 'fr' } = Astro.props;
+const t = useTranslations(lang);
+const titre = pick(activite.titre, lang);
+const resume = pick(activite.resume, lang);
+const reserver = localizePath(reservationPath(activite), lang);
+const liees = activitesLiees(activite);
+const faits: { label: string; valeur: string }[] = [
+  { label: t('school.levels'), valeur: pick(activite.niveaux, lang) },
+  { label: t('school.duration'), valeur: pick(activite.duree, lang) },
+  { label: t('school.place'), valeur: pick(activite.lieu, lang) },
+  { label: t('school.kind'), valeur: pick(activite.type, lang) },
+  { label: t('school.classSizeLabel'), valeur: t('school.classSizeValue') },
+  { label: t('school.price'), valeur: `${formatTarif(activite.tarif, lang)} ${t('school.ttcChild')}` },
+];
+---
+
+<BaseLayout lang={lang} title={titre} description={resume}>
+  <div class="container-site py-4">
+    <Breadcrumb lang={lang} items={[{ label: t('school.title'), href: '/visiter/scolaires/' }, { label: titre }]} />
+  </div>
+
+  <Hero image={activite.image} lang={lang} variant="short" eyebrow={t('school.eyebrow')} title={titre} subtitle={pick(activite.sousTitre, lang)}>
+    <div class="mt-6 flex flex-wrap gap-2">
+      <span class="badge badge-gold">{pick(activite.niveaux, lang)}</span>
+      <span class="badge">{pick(activite.duree, lang)}</span>
+      <span class="badge">{formatTarif(activite.tarif, lang)} {t('school.ttcShort')}</span>
+    </div>
+    <div class="mt-6">
+      <a href={reserver} class="btn btn-cta">{t('school.bookThis')}<Icon name="arrow-right" size={18} /></a>
+    </div>
+  </Hero>
+
+  <div class="container-site grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+    <article class="min-w-0">
+      <h2>{t('school.visitHeading')}</h2>
+      <div class="prose-site mt-4">
+        {activite.paragraphes.map((paragraphe) => <p>{pick(paragraphe, lang)}</p>)}
+      </div>
+      {activite.note && (
+        <p class="mt-6 max-w-2xl rounded-md border-l-4 border-dore bg-creme px-5 py-4 text-nuit">{pick(activite.note, lang)}</p>
+      )}
+      {activite.alias && (
+        <p class="mt-4 max-w-2xl text-sm text-ardoise">{pick(activite.alias, lang)}</p>
+      )}
+      <h3 class="mt-10">{t('school.themes')}</h3>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {activite.themes.map((theme) => <li class="badge">{pick(theme, lang)}</li>)}
+      </ul>
+
+      {activite.ateliers.length > 0 && (
+        <section class="mt-12" aria-labelledby="atelier-titre">
+          <h2 id="atelier-titre">{t('school.workshopTitle')}</h2>
+          <p class="section-lead">{t('school.workshopLead')}</p>
+          <ul class="mt-6 grid gap-4">
+            {activite.ateliers.map((atelier) => (
+              <li class="rounded-md border border-bleu-clair p-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-2xl">{pick(atelier.titre, lang)}</h3>
+                  {atelier.public && <span class="badge">{pick(atelier.public, lang)}</span>}
+                </div>
+                <p class="mt-3 max-w-2xl text-ardoise">{pick(atelier.texte, lang)}</p>
+                <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+                  <div>
+                    <dt class="font-semibold text-nuit">{t('school.duration')}</dt>
+                    <dd class="text-ardoise">{pick(atelier.duree, lang)}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-nuit">{t('school.place')}</dt>
+                    <dd class="text-ardoise">{pick(atelier.lieu, lang)}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-nuit">{t('school.price')}</dt>
+                    <dd class="text-ardoise">{t('school.extra', { price: formatTarif(atelier.tarif, lang) })}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+
+    <aside class="rounded-md border border-bleu-clair bg-creme p-6 lg:sticky lg:top-28">
+      <h2 class="font-display text-2xl">{t('school.facts')}</h2>
+      <dl class="mt-4 space-y-4">
+        {faits.map((fait) => (
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-ardoise">{fait.label}</dt>
+            <dd class="mt-1 text-nuit">{fait.valeur}</dd>
+          </div>
+        ))}
+      </dl>
+      <a href={reserver} class="btn btn-cta mt-6 w-full">{t('school.bookThis')}</a>
+      <a href={localizePath('/visiter/scolaires/#activites', lang)} class="btn btn-outline mt-3 w-full">{t('school.backToOffer')}</a>
+    </aside>
+  </div>
+
+  {liees.length > 0 && (
+    <section class="section bg-creme" aria-labelledby="liees-titre">
+      <div class="container-site">
+        <h2 id="liees-titre">{t('school.related')}</h2>
+        <ul class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {liees.map((item) => (
+            <li>
+              <SchoolCard activite={item} lang={lang} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</BaseLayout>

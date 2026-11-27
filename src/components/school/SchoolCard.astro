@@ -1,0 +1,35 @@
+---
+import Img from '@/components/media/Img.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { formatTarif, type Activite } from '@/data/scolaires';
+import { localizePath, pick, useTranslations, type Lang } from '@/lib/i18n';
+
+interface Props {
+  activite: Activite;
+  lang: Lang;
+}
+const { activite, lang } = Astro.props;
+const t = useTranslations(lang);
+const href = localizePath(`/visiter/scolaires/${activite.id}/`, lang);
+---
+
+<a href={href} class="card group h-full">
+  <Img image={activite.image} lang={lang} ratio="16/9" class="transition-transform duration-500 group-hover:scale-[1.03]" />
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-xs font-semibold uppercase tracking-wider text-dore-fonce">{pick(activite.niveaux, lang)}</p>
+    <h3 class="mt-2 font-display text-2xl">{pick(activite.titre, lang)}</h3>
+    <p class="mt-1 text-sm font-semibold text-bleu">{pick(activite.sousTitre, lang)}</p>
+    <p class="mt-3 text-sm text-ardoise">{pick(activite.resume, lang)}</p>
+    <p class="mt-4 text-sm text-nuit">{pick(activite.duree, lang)} · {pick(activite.lieu, lang)}</p>
+    <div class="mt-auto flex items-end justify-between gap-3 pt-5">
+      <p>
+        <span class="font-display text-2xl text-bleu">{formatTarif(activite.tarif, lang)}</span>
+        <span class="mt-0.5 block text-xs text-ardoise">{t('school.ttcChild')}</span>
+      </p>
+      <span class="inline-flex items-center gap-1 text-sm font-semibold text-brique-fonce">
+        {t('school.discover')}
+        <Icon name="arrow-right" size={16} />
+      </span>
+    </div>
+  </div>
+</a>

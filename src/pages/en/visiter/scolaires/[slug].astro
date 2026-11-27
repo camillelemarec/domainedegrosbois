@@ -1,0 +1,12 @@
+---
+import { activites } from '@/data/scolaires';
+import Page from '../../../visiter/scolaires/[slug].astro';
+
+export function getStaticPaths() {
+  return activites.map((activite) => ({ params: { slug: activite.id }, props: { activite } }));
+}
+
+const { activite } = Astro.props;
+---
+
+<Page activite={activite} lang="en" />

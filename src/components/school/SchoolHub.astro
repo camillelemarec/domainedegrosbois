@@ -1,0 +1,250 @@
+---
+/**
+ * Hub « Scolaires et enfants ».
+ * Gabarit WordPress visé : page-templates/scolaires.php
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/nav/Breadcrumb.astro';
+import Hero from '@/components/sections/Hero.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Img from '@/components/media/Img.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SchoolCard from '@/components/school/SchoolCard.astro';
+import {
+  activites,
+  contactScolaire,
+  formatTarif,
+  journee,
+  libres,
+  lieux,
+  offreScolaire,
+  pratique,
+  reservationPath,
+} from '@/data/scolaires';
+import { localizePath, pick, useTranslations, type Lang } from '@/lib/i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'fr' } = Astro.props;
+const t = useTranslations(lang);
+const l = (path: string) => localizePath(path, lang);
+const reserver = l(reservationPath());
+
+const filtres = [
+  { id: 'tous', label: t('school.all') },
+  { id: 'maternelle', label: t('school.nursery') },
+  { id: 'elementaire', label: t('school.primary') },
+  { id: 'college', label: t('school.college') },
+  { id: 'lycee', label: t('school.high') },
+] as const;
+
+const faits = [
+  { valeur: formatTarif(offreScolaire.tarifVisite, lang), legende: t('school.perVisit') },
+  { valeur: `1 / ${offreScolaire.accompagnateursPour}`, legende: t('school.chaperone') },
+  { valeur: t('school.onSiteValue'), legende: t('school.onSite') },
+  { valeur: '20–30', legende: t('school.classSize') },
+];
+---
+
+<BaseLayout lang={lang} title={t('school.title')} description={t('school.description')}>
+  <div class="container-site py-4">
+    <Breadcrumb lang={lang} items={[{ label: t('school.title') }]} />
+  </div>
+
+  <Hero image="chateau.facade-cour" lang={lang} variant="short" eyebrow={t('school.eyebrow')} title={t('school.title')} subtitle={t('school.lead')}>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={reserver} class="btn btn-cta">{t('school.book')}<Icon name="arrow-right" size={18} /></a>
+      <a href="#activites" class="btn btn-outline-light">{t('school.seeOffer')}</a>
+    </div>
+  </Hero>
+
+  <section class="border-b border-bleu-clair bg-creme" aria-label={t('school.factsLabel')}>
+    <div class="container-site py-8">
+      <ul class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+        {faits.map((fait) => (
+          <li>
+            <p class="font-display text-3xl text-bleu">{fait.valeur}</p>
+            <p class="mt-1 text-sm text-ardoise">{fait.legende}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 flex items-start gap-3 text-sm text-nuit">
+        <Icon name="info" size={18} class="mt-0.5 shrink-0 text-bleu" />
+        <span>{t('school.supervised')}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="activites" aria-labelledby="activites-titre">
+    <div class="container-site">
+      <SectionHeading id="activites-titre" eyebrow={t('school.offerEyebrow')} title={t('school.offerTitle')} lead={t('school.offerLead')} />
+      <div data-school-filter>
+        <div class="flex flex-wrap gap-2" role="group" aria-label={t('school.filterLabel')}>
+          {filtres.map((filtre) => (
+            <button
+              type="button"
+              class:list={['btn btn-sm', filtre.id === 'tous' ? 'btn-primary' : 'btn-outline']}
+              data-cycle={filtre.id}
+              aria-pressed={filtre.id === 'tous' ? 'true' : 'false'}
+            >
+              {filtre.label}
+            </button>
+          ))}
+        </div>
+        <ul class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {activites.map((activite) => (
+            <li data-school-card data-cycles={activite.cycles.join(' ')}>
+              <SchoolCard activite={activite} lang={lang} />
+            </li>
+          ))}
+        </ul>
+        <p class="mt-8 text-ardoise" data-school-empty hidden>{t('school.empty')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-creme" id="journee" aria-labelledby="journee-titre">
+    <div class="container-site">
+      <SectionHeading id="journee-titre" eyebrow={t('school.dayEyebrow')} title={t('school.dayTitle')} lead={t('school.dayLead')} />
+      <ol class="grid gap-4 md:grid-cols-2">
+        {journee.map((etape, index) => (
+          <li class="flex gap-4 rounded-md border border-bleu-clair bg-white p-5">
+            <span class="font-display text-2xl text-dore-fonce" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="font-display text-xl">{pick(etape.titre, lang)}</h3>
+              <p class="mt-1 text-sm font-semibold text-bleu">{pick(etape.duree, lang)}</p>
+              <p class="mt-2 text-sm text-ardoise">{pick(etape.texte, lang)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="lieux" aria-labelledby="lieux-titre">
+    <div class="container-site">
+      <SectionHeading id="lieux-titre" eyebrow={t('school.placesEyebrow')} title={t('school.placesTitle')} lead={t('school.placesLead')} />
+      <ul class="grid gap-8 md:grid-cols-2">
+        {lieux.map((lieu) => (
+          <li class="overflow-hidden rounded-md border border-bleu-clair bg-white">
+            <Img image={lieu.image} lang={lang} ratio="16/9" />
+            <div class="p-5">
+              <h3 class="font-display text-2xl">{pick(lieu.titre, lang)}</h3>
+              <p class="mt-3 text-sm text-ardoise">{pick(lieu.texte, lang)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-creme" id="libres" aria-labelledby="libres-titre">
+    <div class="container-site">
+      <SectionHeading id="libres-titre" eyebrow={t('school.freeEyebrow')} title={t('school.freeTitle')} lead={t('school.freeLead')} />
+      <ul class="grid gap-6 md:grid-cols-2">
+        {libres.map((libre) => (
+          <li class="rounded-md border border-bleu-clair bg-white p-6">
+            <h3 class="font-display text-2xl">{pick(libre.titre, lang)}</h3>
+            <p class="mt-3 text-ardoise">{pick(libre.texte, lang)}</p>
+            <p class="mt-4 font-display text-2xl text-bleu">
+              {formatTarif(libre.tarif, lang)}
+              <span class="ml-2 font-body text-sm font-semibold text-ardoise">{t('school.ttcPerson')}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="pratique" aria-labelledby="pratique-titre">
+    <div class="container-site">
+      <SectionHeading id="pratique-titre" eyebrow={t('school.practicalEyebrow')} title={t('school.practicalTitle')} />
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <div class="space-y-10">
+          <div>
+            <h3>{t('school.hours')}</h3>
+            <p class="mt-3 max-w-2xl text-ardoise">{pick(pratique.horaires, lang)}</p>
+          </div>
+          <div>
+            <h3>{t('school.access')}</h3>
+            <p class="mt-3 max-w-2xl text-ardoise">{pick(pratique.acces, lang)}</p>
+          </div>
+          <div>
+            <h3>{t('school.know')}</h3>
+            <ul class="mt-4 max-w-2xl space-y-3 text-ardoise">
+              {pratique.aPrevoir.map((item) => (
+                <li class="flex gap-3">
+                  <Icon name="check" size={18} class="mt-1 shrink-0 text-bleu" />
+                  <span>{pick(item, lang)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <aside class="rounded-md bg-bleu p-6 text-white lg:sticky lg:top-28">
+          <p class="eyebrow !text-dore">{t('school.contactRole')}</p>
+          <h3 class="mt-3 !text-white">{contactScolaire.nom}</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            {contactScolaire.telephone.map((tel) => (
+              <li>
+                <a href={tel.href} class="inline-flex items-center gap-2 font-semibold hover:underline">{tel.display}</a>
+              </li>
+            ))}
+            <li>
+              <a href={`mailto:${contactScolaire.email}`} class="inline-flex items-center gap-2 break-all font-semibold hover:underline">{contactScolaire.email}</a>
+            </li>
+          </ul>
+          <p class="mt-4 text-sm text-white/80">{pick(contactScolaire.horairesStandard, lang)}</p>
+          <address class="mt-5 text-sm not-italic text-white/90">
+            {contactScolaire.postal.map((ligne) => <span class="block">{ligne}</span>)}
+            <span class="mt-3 block">{contactScolaire.accueil}</span>
+          </address>
+          <a href={reserver} class="btn btn-cta mt-6">{t('school.book')}</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner id="reserver" title={t('school.ctaTitle')} text={t('school.ctaText')} actions={[{ label: t('school.book'), href: reserver, style: 'cta', icon: 'arrow-right' }]} />
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-school-filter]');
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cycle]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-school-card]'));
+    const empty = root.querySelector<HTMLElement>('[data-school-empty]');
+    const known = new Set(['maternelle', 'elementaire', 'college', 'lycee']);
+
+    const apply = (cycle: string) => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const cycles = (card.dataset.cycles ?? '').split(' ');
+        const show = cycle === 'tous' || cycles.includes(cycle);
+        card.toggleAttribute('hidden', !show);
+        if (show) visible += 1;
+      });
+      empty?.toggleAttribute('hidden', visible !== 0);
+      buttons.forEach((button) => {
+        const on = button.dataset.cycle === cycle;
+        button.setAttribute('aria-pressed', String(on));
+        button.classList.toggle('btn-primary', on);
+        button.classList.toggle('btn-outline', !on);
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const cycle = button.dataset.cycle ?? 'tous';
+        apply(cycle);
+        const url = new URL(window.location.href);
+        if (cycle === 'tous') url.hash = '';
+        else url.hash = cycle;
+        history.replaceState(null, '', url);
+      });
+    });
+
+    const initial = window.location.hash.replace('#', '');
+    if (known.has(initial)) apply(initial);
+  }
+</script>
