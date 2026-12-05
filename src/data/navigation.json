@@ -4,10 +4,10 @@
     {
       "id": "privatiser",
       "label": "nav.privatiser",
-      "href": "/#privatiser",
+      "href": "/#espaces",
       "highlight": true,
       "children": [
-        { "fr": "Nos espaces", "en": "Our venues", "href": "/#privatiser", "heading": true },
+        { "fr": "Nos espaces", "en": "Our venues", "href": "/#espaces", "heading": true },
         { "fr": "Espace Affaires", "en": "Business Centre", "href": "/privatiser/espaces/espace-affaires/" },
         { "fr": "Musée du trot", "en": "Trotting museum", "href": "/privatiser/espaces/musee-du-trot/" },
         { "fr": "Château", "en": "Castle", "href": "/privatiser/espaces/chateau/" },
@@ -54,20 +54,20 @@
       "label": "nav.suivre",
       "href": "/nous-suivre/",
       "children": []
-    },
-    {
-      "id": "grosbois",
-      "label": "nav.grosbois",
-      "href": "/grosbois-et-vous/",
-      "children": []
     }
   ],
   "footer": [
-    { "label": "agenda.title", "href": "/agenda/" },
-    { "label": "header.quote", "href": "/privatiser/demande-de-devis/" },
-    { "label": "footer.team", "href": "" },
-    { "label": "footer.commitments", "href": "" },
+    { "label": "nav.decouvrir", "href": "" },
+    { "label": "nav.visiter", "href": "/agenda/" },
+    { "label": "nav.privatiser", "href": "/#espaces" },
+    { "label": "header.tickets", "href": "/agenda/" },
+    { "label": "pages.news", "href": "/nous-suivre/" },
+    { "label": "footer.team", "href": "/grosbois-et-vous/" },
+    { "label": "footer.commitments", "href": "/grosbois-et-vous/" },
+    { "label": "footer.partners", "href": "" },
+    { "label": "nav.infos", "href": "/infos-pratiques/" },
     { "label": "footer.sitemap", "href": "" },
+    { "label": "nav.grosbois", "href": "/grosbois-et-vous/" },
     { "label": "footer.legal", "href": "" },
     { "label": "footer.privacy", "href": "" }
   ]

@@ -39,7 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     {LANGS.map((alt) => <link rel="alternate" hreflang={alt} href={new URL(alternatePath(Astro.url, alt), canonical.origin).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(alternatePath(Astro.url, 'fr'), canonical.origin).href} />
     <link rel="icon" href={mediaUrl('images/logo/logogb.png')} type="image/png" />
-    <meta name="theme-color" content="#0E386B" />
+    <meta name="theme-color" content="#0e2744" />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
@@ -56,7 +56,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
       parentOrganization: { '@type': 'Organization', name: site.publisher.name, url: site.publisher.website },
     })} />
   </head>
-  <body class="bg-white text-encre antialiased">
+  <body class="bg-creme text-encre antialiased">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-nuit focus:px-4 focus:py-3 focus:text-white">
       {t('a11y.skipToContent')}
     </a>

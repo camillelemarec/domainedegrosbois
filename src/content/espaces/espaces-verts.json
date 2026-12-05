@@ -1,26 +1,72 @@
 {
   "ordre": 6,
   "provisoire": true,
-  "nom": { "fr": "Les Espaces verts", "en": "The Grounds" },
+  "nom": {
+    "fr": "Les Espaces verts",
+    "en": "The Grounds"
+  },
   "accroche": {
     "fr": "[Texte provisoire] Parc, jardins et clairières de la forêt pour vos garden-parties, activités de cohésion, tournages en extérieur et événements sous chapiteau.",
     "en": "[Placeholder] Park, gardens and forest clearings for garden parties, team-building activities, outdoor shoots and marquee events."
   },
   "description": [
-    { "fr": "[Texte provisoire] 400 hectares dont 220 de bois : le Domaine offre des extérieurs variés, de la perspective du château aux allées forestières.", "en": "[Placeholder] 400 hectares including 220 of woodland: the estate offers varied outdoor settings, from the castle perspective to forest paths." }
+    {
+      "fr": "[Texte provisoire] 400 hectares dont 220 de bois : le Domaine offre des extérieurs variés, de la perspective du château aux allées forestières.",
+      "en": "[Placeholder] 400 hectares including 220 of woodland: the estate offers varied outdoor settings, from the castle perspective to forest paths."
+    }
   ],
   "surface": "400 ha (dont 220 ha de bois)",
   "salles": [],
   "ficheTechnique": [
-    { "label": { "fr": "Structures", "en": "Structures" }, "valeur": { "fr": "[à confirmer] Chapiteaux et tentes sur devis", "en": "[tbc] Marquees and tents on request" } }
+    {
+      "label": {
+        "fr": "Structures",
+        "en": "Structures"
+      },
+      "valeur": {
+        "fr": "[à confirmer] Chapiteaux et tentes sur devis",
+        "en": "[tbc] Marquees and tents on request"
+      }
+    }
   ],
   "prestations": [
-    { "fr": "Garden-parties et cocktails en plein air", "en": "Garden parties and outdoor cocktails" },
-    { "fr": "Rallyes, olympiades et activités nature", "en": "Rallies, olympiads and nature activities" }
+    {
+      "fr": "Garden-parties et cocktails en plein air",
+      "en": "Garden parties and outdoor cocktails"
+    },
+    {
+      "fr": "Rallyes, olympiades et activités nature",
+      "en": "Rallies, olympiads and nature activities"
+    }
   ],
   "images": {
-    "hero": { "src": "espaces/espaces-verts/Infrastructure.jpg", "alt": { "fr": "Vue aérienne des infrastructures du Domaine de Grosbois", "en": "Aerial view of the Domaine de Grosbois facilities" }, "credit": "[À COMPLÉTER]", "ratio": "21/9" },
-    "vignette": { "src": "espaces/espaces-verts/Infrastructure.jpg", "alt": { "fr": "Vue aérienne des infrastructures du Domaine de Grosbois", "en": "Aerial view of the Domaine de Grosbois facilities" }, "credit": "[À COMPLÉTER]", "ratio": "4/3" },
+    "hero": {
+      "src": "espaces/espaces-verts/Infrastructure.jpg",
+      "alt": {
+        "fr": "Vue aérienne des infrastructures du Domaine de Grosbois",
+        "en": "Aerial view of the Domaine de Grosbois facilities"
+      },
+      "credit": "[À COMPLÉTER]",
+      "ratio": "21/9"
+    },
+    "vignette": {
+      "src": "espaces/espaces-verts/Infrastructure.jpg",
+      "alt": {
+        "fr": "Vue aérienne des infrastructures du Domaine de Grosbois",
+        "en": "Aerial view of the Domaine de Grosbois facilities"
+      },
+      "credit": "[À COMPLÉTER]",
+      "ratio": "4/3"
+    },
     "galerie": []
+  },
+  "gps": {
+    "lat": 48.7466,
+    "lng": 2.5302,
+    "provisoire": true,
+    "repere": {
+      "fr": "Espaces verts, côté parc.",
+      "en": "Grounds, park side."
+    }
   }
 }

@@ -44,6 +44,13 @@ const espaces = defineCollection({
     ficheTechnique: z.array(z.object({ label: i18nText, valeur: i18nText })).default([]),
     prestations: z.array(i18nText).default([]),
     acces: i18nText.optional(),
+    gps: z.object({
+      lat: z.number(),
+      lng: z.number(),
+      provisoire: z.boolean().default(true),
+      repere: i18nText.optional(),
+    }).optional(),
+    fichePdf: z.string().optional(),
     exploitant: z.object({ nom: i18nOrString, url: z.string().optional(), logo: z.string().optional() }).optional(),
     temoignages: z.array(z.object({ citation: i18nText, auteur: i18nOrString })).default([]),
     images: z.object({
@@ -64,6 +71,9 @@ const evenements = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/evenements' }),
   schema: z.object({
     titre: i18nText,
+    titreCourt: i18nText.optional(),
+    sousTitre: i18nText.optional(),
+    categorie: z.enum(['chateau', 'centre', 'musee', 'domaine']).default('domaine'),
     type: z.enum(['visite-guidee', 'evenement', 'journee-speciale']),
     public: z.enum(['tout-public', 'famille', 'groupe']),
     dateDebut: z.string(),

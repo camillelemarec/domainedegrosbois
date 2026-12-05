@@ -25,11 +25,12 @@ const autres = (await getCollection('espaces'))
   .sort((a, b) => a.data.ordre - b.data.ordre);
 const devisHref = localizePath(`/privatiser/demande-de-devis/?espace=${espace.id}`, lang);
 
+const halfEmpty = data.salles.some((salle) => Object.values(salle.capacites).every((value) => value === null));
 const anchors = [
-  { id: 'scenographie', label: t('space.scenography') },
+  { id: 'presentation', label: t('space.presentation') },
   { id: 'capacites', label: t('space.capacities') },
   ...(data.histoire.length ? [{ id: 'histoire', label: t('space.history') }] : []),
-  { id: 'technique', label: t('space.technical') },
+  { id: 'technique', label: t('space.downloadSheet') },
   { id: 'prestations', label: t('space.services') },
   { id: 'acces', label: t('space.access') },
   ...(data.images.galerie.length ? [{ id: 'galerie', label: t('space.gallery') }] : []),
@@ -40,6 +41,10 @@ const anchors = [
 <BaseLayout lang={lang} title={nom} description={pick(data.accroche, lang)} mainClass="pb-24 lg:pb-0">
   <div class="container-site py-4">
     <Breadcrumb lang={lang} items={[{ label: t('nav.privatiser'), href: '/#privatiser' }, { label: nom }]} />
+  </div>
+
+  <div class="space-namebar">
+    <p class="container-site font-display text-lg">{t('space.identity', { name: nom })}</p>
   </div>
 
   <Hero image={data.images.hero} lang={lang} variant="short" eyebrow={t('nav.privatiser')} title={nom} subtitle={pick(data.accroche, lang)}>
@@ -54,8 +59,8 @@ const anchors = [
     <AnchorSideNav lang={lang} items={anchors} cta={{ label: t('common.quote'), href: devisHref }} />
 
     <div class="min-w-0 space-y-14">
-      <section id="scenographie" class="scroll-mt-32">
-        <h2>{t('space.scenography')}</h2>
+      <section id="presentation" class="scroll-mt-36">
+        <h2>{t('space.presentation')}</h2>
         <div class="prose-site mt-4">
           {data.description.map((paragraph) => <p>{pick(paragraph, lang)}</p>)}
         </div>
@@ -69,6 +74,7 @@ const anchors = [
         <div class="mt-4">
           <CapacityGrid salles={data.salles} lang={lang} />
         </div>
+        {halfEmpty && <p class="mt-4 text-sm text-ardoise">{t('space.halfHallNote')}</p>}
       </section>
 
       {data.histoire.length > 0 && (
@@ -80,22 +86,15 @@ const anchors = [
         </section>
       )}
 
-      <section id="technique" class="scroll-mt-32">
-        <h2>{t('space.technical')}</h2>
-        <dl class="mt-4 divide-y divide-bleu-clair border-y border-bleu-clair">
-          {data.ficheTechnique.map((row) => (
-            <div class="grid gap-1 py-3 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
-              <dt class="text-sm font-semibold text-nuit">{pick(row.label, lang)}</dt>
-              <dd class="text-sm text-ardoise">{pick(row.valeur, lang)}</dd>
-            </div>
-          ))}
-          {data.exploitant && (
-            <div class="grid gap-1 py-3 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
-              <dt class="text-sm font-semibold text-nuit">{t('space.operator')}</dt>
-              <dd class="text-sm text-ardoise">{pick(data.exploitant.nom, lang)}</dd>
-            </div>
-          )}
-        </dl>
+      <section id="technique" class="scroll-mt-36">
+        <h2>{t('space.downloadSheet')}</h2>
+        <p class="mt-4 max-w-2xl text-ardoise">{t('space.sheetPending')}</p>
+        {data.fichePdf ? (
+          <a class="btn btn-cta btn-banner mt-6" href={data.fichePdf} download>{t('space.downloadSheet')}<Icon name="download" size={18} /></a>
+        ) : (
+          <p class="btn btn-outline mt-6" aria-disabled="true">{t('space.downloadSheet')}</p>
+        )}
+        {data.exploitant && <p class="mt-6 text-sm"><span class="font-semibold">{t('space.operator')} — </span>{pick(data.exploitant.nom, lang)}</p>}
       </section>
 
       <section id="prestations" class="scroll-mt-32">
@@ -109,12 +108,18 @@ const anchors = [
         </ul>
       </section>
 
-      <section id="acces" class="scroll-mt-32">
+      <section id="acces" class="scroll-mt-36">
         <h2>{t('space.access')}</h2>
         <p class="prose-site mt-4">{pick(data.acces, lang)}</p>
-        <div class="mt-4 max-w-xl">
-          <Img image="acces.plan" lang={lang} ratio="4/3" class="rounded-md" />
-        </div>
+        {data.gps && (
+          <div class="mt-5 max-w-xl rounded-md border border-bleu-clair bg-white p-4">
+            <p class="text-sm font-semibold uppercase tracking-[0.12em]">{t('space.gps')}</p>
+            {data.gps.repere && <p class="mt-2 text-sm">{pick(data.gps.repere, lang)}</p>}
+            <p class="mt-2 font-display text-2xl">{data.gps.lat.toFixed(5)}, {data.gps.lng.toFixed(5)}</p>
+            {data.gps.provisoire && <p class="mt-2 text-sm text-ardoise">{t('space.gpsProvisional')}</p>}
+            <a class="btn btn-outline mt-4" href={`https://maps.google.com/?q=${data.gps.lat},${data.gps.lng}`} target="_blank" rel="noopener">{t('space.openMap')}<Icon name="external" size={16} /></a>
+          </div>
+        )}
       </section>
 
       {data.images.galerie.length > 0 && (
@@ -167,3 +172,17 @@ const anchors = [
     <a href={devisHref} class="btn btn-cta w-full">{t('common.quote')}</a>
   </div>
 </BaseLayout>
+
+<style>
+  .space-namebar {
+    position: sticky;
+    top: 7.5rem;
+    z-index: 25;
+    background: var(--color-sand-light);
+    border-bottom: 1px solid var(--color-setf-blue-light);
+    padding-block: 0.7rem;
+  }
+  @media (max-width: 63.99rem) {
+    .space-namebar { top: 4.5rem; }
+  }
+</style>

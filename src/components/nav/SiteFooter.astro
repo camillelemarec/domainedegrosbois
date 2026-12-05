@@ -4,15 +4,11 @@
  * institutionnels, adresse/téléphone, réseaux, bandeau des 6 labels, partenaires, logo SETF,
  * liens croisés LeTROT, bouton « Gérer mes cookies ».
  */
-import navigation from '@/data/navigation.json';
 import site from '@/data/site.json';
 import { localizePath, useTranslations, type Lang } from '@/lib/i18n';
 import Logo from '@/components/ui/Logo.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SocialIcons from '@/components/nav/SocialIcons.astro';
-import LabelsBar from '@/components/sections/LabelsBar.astro';
-import PartnersStrip from '@/components/sections/PartnersStrip.astro';
-import { resolveImage } from '@/lib/images';
 import { mediaUrl } from '@/lib/media';
 
 interface Props { lang: Lang }
@@ -20,87 +16,87 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const l = (p: string) => localizePath(p, lang);
 const year = new Date().getFullYear();
-const setf = resolveImage('logo.setf', lang);
 ---
 
 <div class="footer-slot">
 <footer class="relative bg-nuit text-bleu-clair">
   <div class="footer-crest" style={`--crest: url('${mediaUrl('path1.png')}')`} aria-hidden="true"></div>
-  <LabelsBar lang={lang} />
-
   <div class="container-site grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-12">
-    <div class="lg:col-span-4">
-      <a href={l('/')} class="inline-flex h-14 items-center"><Logo lang={lang} variant="light" /></a>
-      <p class="mt-4 max-w-sm text-sm leading-relaxed">{site.shortDescription[lang] ?? site.shortDescription.fr}</p>
-      <SocialIcons lang={lang} class="mt-4 -ml-3" />
+    <div class="lg:col-span-2">
+      <h2 class="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">{t('footer.labels')}</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/85">
+        {['Monument historique', 'Forêt certifiée PEFC', 'Ville impériale', 'La Demeure historique'].map((label) => <li>{label}</li>)}
+      </ul>
     </div>
-
     <div class="lg:col-span-3">
-      <h2 class="font-body text-sm font-semibold uppercase tracking-[0.15em] text-dore">{t('footer.address')}</h2>
-      <address class="mt-3 text-sm not-italic leading-relaxed">
-        <span class="block font-semibold text-white">{site.name}</span>
-        <span class="block">{site.address.street[lang] ?? site.address.street.fr}</span>
-        <span class="block">{site.address.postalCode} {site.address.city}</span>
-        <a href={site.phone.href} class="mt-2 inline-flex items-center gap-2 text-white hover:underline underline-offset-4"><Icon name="phone" size={16} />{site.phone.display}</a>
-        <br />
-        <a href={site.email.href} class="inline-flex items-center gap-2 text-white hover:underline underline-offset-4"><Icon name="mail" size={16} />{site.email.display}</a>
-      </address>
-      <p class="mt-3 text-xs opacity-80">{site.hours[lang] ?? site.hours.fr}</p>
+      <a href={l('/')} class="footer-brand">
+        <Logo lang={lang} compact />
+        <span class="footer-brand-name">Domaine de Grosbois</span>
+      </a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/80">{site.shortDescription[lang] ?? site.shortDescription.fr}</p>
     </div>
-
-    <nav class="lg:col-span-3" aria-label={t('a11y.footerNav')}>
-      <h2 class="font-body text-sm font-semibold uppercase tracking-[0.15em] text-dore">{t('meta.siteName')}</h2>
-      <ul class="mt-3 space-y-1 text-sm">
-        {navigation.footer.map((item) => (
-          <li>
-            {item.href ? (
-              <a href={l(item.href)} class="inline-block min-h-9 py-1.5 text-white hover:underline underline-offset-4">{t(item.label)}</a>
-            ) : (
-              <span class="inline-block min-h-9 py-1.5 text-white/65">{t('footer.unavailable', { label: t(item.label) })}</span>
-            )}
-          </li>
-        ))}
-        <li>
-          <button type="button" class="inline-flex min-h-9 items-center gap-2 py-1.5 text-white hover:underline underline-offset-4" data-cookie-settings>
-            <Icon name="cookie" size={16} />{t('footer.cookieSettings')}
-          </button>
-        </li>
+    <nav class="lg:col-span-2" aria-label={t('a11y.footerNav')}>
+      <ul class="space-y-2 text-sm font-semibold uppercase tracking-[0.08em]">
+        <li><a class="text-white hover:underline" href={l('/#decouvrir')}>{t('nav.decouvrir')}</a></li>
+        <li><a class="text-white hover:underline" href={l('/agenda/')}>{t('nav.visiter')}</a></li>
+        <li><a class="text-white hover:underline" href={l('/#espaces')}>{t('nav.privatiser')}</a></li>
+        <li><a class="text-white hover:underline" href={l('/agenda/')}>{t('header.tickets')}</a></li>
+        <li><a class="text-white hover:underline" href={l('/nous-suivre/')}>{t('pages.news')}</a></li>
       </ul>
     </nav>
-
+    <ul class="space-y-2 text-sm font-semibold uppercase tracking-[0.08em] lg:col-span-3">
+      <li><a class="text-white hover:underline" href={l('/grosbois-et-vous/')}>{t('footer.team')}</a></li>
+      <li><a class="text-white hover:underline" href={l('/grosbois-et-vous/')}>{t('footer.commitments')}</a></li>
+      <li><span class="text-white/70">{t('footer.partners')}</span></li>
+      <li><a class="text-white hover:underline" href={l('/infos-pratiques/')}>{t('nav.infos')}</a></li>
+      <li><span class="text-white/70">{t('footer.sitemap')}</span></li>
+      <li><a class="text-white hover:underline" href={l('/grosbois-et-vous/')}>{t('nav.grosbois')}</a></li>
+    </ul>
     <div class="lg:col-span-2">
-      <h2 class="font-body text-sm font-semibold uppercase tracking-[0.15em] text-dore">LeTROT</h2>
-      <ul class="mt-3 space-y-1 text-sm">
-        {site.crossLinks.map((link) => (
-          <li>
-            <a href={link.url} target="_blank" rel="noopener" class="inline-flex min-h-9 items-center gap-1.5 py-1.5 text-white hover:underline underline-offset-4">
-              {link.label}<Icon name="external" size={13} label={t('a11y.externalLink')} />
-            </a>
-          </li>
-        ))}
-        <li><a href={site.legalLinks.letrotPrivacy} target="_blank" rel="noopener" class="inline-flex min-h-9 items-center gap-1.5 py-1.5 text-white hover:underline underline-offset-4">{t('footer.privacy')} (LeTROT)<Icon name="external" size={13} label={t('a11y.externalLink')} /></a></li>
-      </ul>
+      <h2 class="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">{t('nav.suivre')}</h2>
+      <SocialIcons lang={lang} class="mt-3" />
+      <address class="mt-4 text-sm not-italic leading-relaxed text-white/80">
+        <span class="block">{site.address.postalCode} {site.address.city}</span>
+        <a href={site.phone.href} class="mt-1 inline-flex items-center gap-2 text-white hover:underline">{site.phone.display}</a>
+      </address>
     </div>
   </div>
 
-  <PartnersStrip lang={lang} />
-
   <div class="border-t border-white/10">
-    <div class="container-site flex flex-col items-center justify-between gap-4 py-6 text-xs md:flex-row">
-      <p>{t('footer.copyright', { year })}</p>
-      <a href={site.publisher.website} target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-white hover:underline underline-offset-4">
-        <span class="h-9 w-auto">
-          {setf.exists ? <img src={setf.url} alt="" class="h-9 w-auto" /> : <span class="grid h-9 min-w-9 place-items-center rounded-sm border border-white/30 px-2 font-display text-sm font-semibold tracking-wider text-white">SETF</span>}
-        </span>
-        <span>{t('footer.setf')}</span>
-        <Icon name="external" size={13} label={t('a11y.externalLink')} />
-      </a>
+    <div class="container-site flex flex-col gap-3 py-5 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        <span>{t('footer.copyright', { year })}</span>
+        <span class="mx-2" aria-hidden="true">·</span>
+        <span>{t('footer.legal')}</span>
+        <span aria-hidden="true"> — </span>
+        <span>{t('footer.privacy')}</span>
+      </p>
+      <button type="button" class="inline-flex items-center gap-2 text-white hover:underline" data-cookie-settings>
+        <Icon name="cookie" size={16} />{t('footer.cookieSettings')}
+      </button>
     </div>
   </div>
 </footer>
 </div>
 
 <style>
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 4rem;
+    text-decoration: none;
+  }
+  .footer-brand :global(.logo-mark) { width: 3.25rem; height: 3.25rem; }
+  .footer-brand-name {
+    max-width: 8.5rem;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+  }
   .footer-slot {
     --crest-w: min(20.5rem, 72vw);
     margin-top: auto;

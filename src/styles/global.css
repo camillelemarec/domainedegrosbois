@@ -96,6 +96,17 @@
     border-radius: var(--radius-sm);
   }
   ::selection { background: var(--color-setf-blue-light); color: var(--color-setf-navy); }
+
+  .cal-swatch { width: 0.85rem; height: 0.85rem; border-radius: 2px; display: inline-block; }
+  .cal-pill {
+    display: block; margin-top: 0.15rem; padding: 0.08rem 0.25rem; border-radius: 2px;
+    font-size: 0.68rem; line-height: 1.25; text-decoration: none; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cal-chateau { background: var(--color-setf-navy); color: #fff; }
+  .cal-centre { background: var(--color-brick); color: #fff; }
+  .cal-musee { background: #fff; color: var(--color-setf-navy); box-shadow: inset 0 0 0 1.5px var(--color-brick); }
+  .cal-domaine { background: var(--color-sand); color: var(--color-setf-navy); }
 }
 
 @layer components {
@@ -142,10 +153,11 @@
   .btn:active { transform: translateY(1px); }
   .btn-primary { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
   .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
-  .btn-cta { background: var(--color-cta); color: var(--color-setf-navy); border-color: var(--color-cta); }
+  .btn-cta { background: var(--color-cta); color: #fff; border-color: var(--color-cta); }
   .btn-cta:hover { background: var(--color-cta-hover); border-color: var(--color-cta-hover); color: #fff; }
-  .btn-gold { background: var(--color-gold); color: var(--color-setf-navy); border-color: var(--color-gold); }
-  .btn-gold:hover { background: var(--color-gold-hover); border-color: var(--color-gold-hover); }
+  .btn-gold { background: var(--color-brick); color: #fff; border-color: var(--color-brick); }
+  .btn-gold:hover { background: var(--color-brick-dark); border-color: var(--color-brick-dark); color: #fff; }
+  .btn-banner { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; border-radius: 2px; }
   .btn-outline { background: transparent; color: var(--color-primary); border-color: currentColor; }
   .btn-outline:hover { background: var(--color-primary); color: #fff; }
   .btn-outline-light { background: transparent; color: #fff; border-color: rgb(255 255 255 / .8); }

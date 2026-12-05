@@ -11,9 +11,10 @@ interface Props {
   lang?: Lang;
   variant?: 'color' | 'light';
   size?: 'md' | 'lg';
+  compact?: boolean;
   class?: string;
 }
-const { lang = 'fr', variant = 'color', size = 'md', class: className = '' } = Astro.props;
+const { lang = 'fr', variant = 'color', size = 'md', compact = false, class: className = '' } = Astro.props;
 const logo = resolveImage('logo.grosbois', lang);
 const light = variant === 'light';
 ---
@@ -23,10 +24,12 @@ const light = variant === 'light';
 ) : (
   <span class:list={['logo-wordmark inline-flex items-center gap-2.5', size === 'lg' && 'logo-lg', className]} role="img" aria-label={logo.altText}>
     <img src={mediaUrl('images/logo/logogb.png')} alt="" class="logo-mark" width={size === 'lg' ? 72 : 40} height={size === 'lg' ? 72 : 40} />
-    <span class="flex flex-col leading-none">
-      <span class:list={['font-display text-[0.78rem] font-semibold tracking-[0.28em] uppercase', light ? 'text-bleu-clair' : 'text-ardoise']}>Domaine de</span>
-      <span class:list={['font-display text-[1.55rem] font-semibold tracking-wide uppercase -mt-0.5', light ? 'text-white' : 'text-bleu']}>Grosbois</span>
-    </span>
+    {!compact && (
+      <span class="flex flex-col leading-none">
+        <span class:list={['font-display text-[0.78rem] font-semibold tracking-[0.28em] uppercase', light ? 'text-bleu-clair' : 'text-ardoise']}>Domaine de</span>
+        <span class:list={['font-display text-[1.55rem] font-semibold tracking-wide uppercase -mt-0.5', light ? 'text-white' : 'text-bleu']}>Grosbois</span>
+      </span>
+    )}
   </span>
 )}
 

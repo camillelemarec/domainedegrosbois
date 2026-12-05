@@ -80,11 +80,11 @@ export const GET: APIRoute = async ({ params }) => {
   if (b2Config()) {
     try {
       const upstream = await downloadPrivateFile(filePath);
-      if (upstream.status === 404) return new Response(null, { status: 404 });
-      if (!upstream.ok || !upstream.body) return new Response(null, { status: 502 });
-      return imageResponse(upstream.body, safeType(upstream.headers.get('content-type'), filePath));
+      if (upstream.ok && upstream.body) {
+        return imageResponse(upstream.body, safeType(upstream.headers.get('content-type'), filePath));
+      }
     } catch {
-      return new Response(null, { status: 502 });
+      /* le fichier local reste utilisable si le bucket ne le contient pas */
     }
   }
 

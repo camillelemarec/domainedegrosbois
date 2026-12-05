@@ -6,8 +6,8 @@ import Icon from '@/components/ui/Icon.astro';
 import { formatPrice, localizePath, useTranslations, type Lang } from '@/lib/i18n';
 import { eventTypeLabel, eventAudienceLabel, monthKey } from '@/lib/events';
 
-interface Props { event: CollectionEntry<'evenements'>; lang: Lang; headingLevel?: 'h2' | 'h3'; compact?: boolean }
-const { event, lang, headingLevel = 'h3', compact = false } = Astro.props;
+interface Props { event: CollectionEntry<'evenements'>; lang: Lang; headingLevel?: 'h2' | 'h3'; compact?: boolean; tone?: 'light' | 'dark' }
+const { event, lang, headingLevel = 'h3', compact = false, tone = 'light' } = Astro.props;
 const t = useTranslations(lang);
 const d = event.data;
 const Heading = headingLevel;
@@ -20,45 +20,55 @@ const longDate = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeri
   + (end ? ` → ${new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(end)}` : '');
 const time = d.heureDebut ? `${d.heureDebut}${d.heureFin ? ` – ${d.heureFin}` : ''}` : undefined;
 const price = d.prix === null ? t('common.free') : `${t('common.from')} ${formatPrice(d.prix, lang)}`;
+const titre = d.titre[lang] ?? d.titre.fr;
+const court = d.titreCourt?.[lang] ?? d.titreCourt?.fr ?? titre;
+const sousTitre = d.sousTitre?.[lang] ?? d.sousTitre?.fr ?? '';
+const dateLigne = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'long', year: 'numeric' }).format(start);
+const dark = tone === 'dark';
 ---
 
 <article
   id={`evenement-${event.id}`}
-  class="card relative"
+  class:list={['relative', dark ? 'home-event' : 'card']}
   data-event
   data-type={d.type}
   data-audience={d.public}
+  data-lieu={d.categorie}
   data-month={monthKey(d.dateDebut)}
 >
   <div class="relative">
     <Img image={d.image} lang={lang} ratio="4/3" />
-    <time datetime={d.dateDebut} class="absolute left-3 top-3 grid min-w-14 place-items-center rounded-sm bg-white px-2 py-1.5 text-center shadow-sm">
-      <span class="font-display text-2xl font-semibold leading-none text-bleu">{day}</span>
-      <span class="text-xs font-semibold uppercase tracking-wider text-brique-fonce">{month}</span>
-    </time>
+    {!dark && (
+      <time datetime={d.dateDebut} class="absolute left-3 top-3 grid min-w-14 place-items-center rounded-sm bg-white px-2 py-1.5 text-center shadow-sm">
+        <span class="font-display text-2xl font-semibold leading-none text-bleu">{day}</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-brique-fonce">{month}</span>
+      </time>
+    )}
     <div class="absolute right-3 top-3 flex flex-col items-end gap-1">
       {d.complet && <span class="badge badge-brick">{t('common.soldOut')}</span>}
-      {d.provisoire && <span class="badge badge-provisional">{t('common.example')}</span>}
+      {!dark && d.provisoire && <span class="badge badge-provisional">{t('common.example')}</span>}
     </div>
   </div>
-  <div class="flex flex-1 flex-col gap-2 p-5">
-    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-dore-fonce">{eventTypeLabel(d.type, lang)} · {eventAudienceLabel(d.public, lang)}</p>
-    <Heading class="text-xl leading-snug">
-      <a href={`#evenement-${event.id}`} class="font-display text-bleu no-underline hover:underline underline-offset-4">{d.titre[lang] ?? d.titre.fr}</a>
+  <div class:list={['flex flex-1 flex-col gap-2', dark ? 'px-1 py-4 text-center' : 'p-5']}>
+    {!dark && <p class="text-xs font-semibold uppercase tracking-[0.12em] text-dore-fonce">{eventTypeLabel(d.type, lang)} · {eventAudienceLabel(d.public, lang)}</p>}
+    {dark && <p class="text-xs font-semibold uppercase tracking-[0.14em] text-white/80">{dateLigne}</p>}
+    <Heading class:list={['text-xl leading-snug', dark && '!text-white']}>
+      <a href={dark ? localizePath(`/agenda/#evenement-${event.id}`, lang) : `#evenement-${event.id}`} class:list={['font-display no-underline hover:underline underline-offset-4', dark ? 'text-white' : 'text-bleu']}>{dark || compact ? court : titre}</a>
     </Heading>
-    <ul class="space-y-1 text-sm text-ardoise">
+    {!compact && sousTitre && <p class="text-sm text-ardoise">{sousTitre}</p>}
+    {!dark && <ul class="space-y-1 text-sm text-ardoise">
       <li class="flex items-center gap-2"><Icon name="calendar" size={16} class="shrink-0 text-ardoise-clair" /><span class="capitalize">{longDate}</span></li>
       {time && <li class="flex items-center gap-2"><Icon name="clock" size={16} class="shrink-0 text-ardoise-clair" />{time}</li>}
       <li class="flex items-center gap-2"><Icon name="map-pin" size={16} class="shrink-0 text-ardoise-clair" />{d.lieu[lang] ?? d.lieu.fr}</li>
-    </ul>
+    </ul>}
     {!compact && <p class="text-sm leading-relaxed text-ardoise">{d.description[lang] ?? d.description.fr}</p>}
-    <div class="mt-auto flex items-center justify-between gap-3 pt-3">
+    {!dark && <div class="mt-auto flex items-center justify-between gap-3 pt-3">
       <span class="font-semibold text-nuit">{price}</span>
       {d.complet ? (
         <span class="btn btn-sm btn-outline" aria-disabled="true">{t('common.soldOut')}</span>
       ) : (
         <a href={localizePath('/agenda/#billetterie', lang)} class="btn btn-gold btn-sm"><Icon name="ticket" size={16} />{t('common.tickets')}</a>
       )}
-    </div>
+    </div>}
   </div>
 </article>

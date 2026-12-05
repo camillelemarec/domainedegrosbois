@@ -4,7 +4,7 @@ import manifest from '@/data/media-manifest.json';
  * Fichiers déposés dans le bucket privé, avec la même arborescence que `public/`.
  * Les chemins sont relatifs à `public/` (`images/logo/logogb.png`, `path1.png`).
  */
-const MEDIA_FILES = new Set<string>(manifest);
+const MEDIA_FILES = new Set<string>(manifest as string[]);
 
 function sitePrefix(): string {
   const siteBase = import.meta.env.BASE_URL || '/';

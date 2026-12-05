@@ -24,6 +24,14 @@ export function isImageKey(ref: ImageRef): ref is ImageKey {
 
 export function resolveImage(ref: ImageRef, lang: Lang = 'fr'): ResolvedImage {
   const entry: ImageEntry = isImageKey(ref) ? images[ref] : ref;
+  if (/^https?:\/\//i.test(entry.src)) {
+    return {
+      ...entry,
+      url: entry.src,
+      exists: true,
+      altText: entry.alt[lang] ?? entry.alt.fr,
+    };
+  }
   const cleanSrc = entry.src.replace(/^\/?images\//, '').replace(/^\//, '');
   const publicPath = `images/${cleanSrc}`;
   const absolute = path.join(PUBLIC_IMAGES_DIR, cleanSrc);

@@ -1,7 +1,10 @@
 {
   "ordre": 4,
   "provisoire": true,
-  "nom": { "fr": "L'Orangerie", "en": "The Orangery" },
+  "nom": {
+    "fr": "L'Orangerie",
+    "en": "The Orangery"
+  },
   "accroche": {
     "fr": "[Texte provisoire] Une salle de réception lumineuse ouverte sur le parc, au pied du château, pour vos mariages, dîners de gala et soirées d'entreprise.",
     "en": "[Placeholder] A light-filled reception hall opening onto the park, at the foot of the castle, for weddings, gala dinners and corporate evenings."
@@ -19,14 +22,60 @@
   "surface": "100–440 m²",
   "salles": [
     {
-      "nom": { "fr": "Hall d’accueil", "en": "Welcome hall" },
+      "nom": {
+        "fr": "Hall d’entrée",
+        "en": "Entrance hall"
+      },
       "surface": "100 m²",
-      "capacites": { "u": 25, "theatre": 30, "reunion": 30, "cabaret": 50, "cocktail": 40 }
+      "capacites": {
+        "u": 25,
+        "theatre": 30,
+        "reunion": 30,
+        "cabaret": 50,
+        "cocktail": 40
+      }
     },
     {
-      "nom": { "fr": "Salle de réception", "en": "Reception hall" },
+      "nom": {
+        "fr": "Salle de réception entière",
+        "en": "Full reception hall"
+      },
       "surface": "440 m²",
-      "capacites": { "u": null, "theatre": 440, "reunion": null, "cabaret": 400, "cocktail": 440 }
+      "capacites": {
+        "u": null,
+        "theatre": 440,
+        "reunion": null,
+        "cabaret": 400,
+        "cocktail": 440
+      }
+    },
+    {
+      "nom": {
+        "fr": "1re demi-salle",
+        "en": "First half-hall"
+      },
+      "surface": "à confirmer",
+      "capacites": {
+        "u": null,
+        "theatre": null,
+        "reunion": null,
+        "cabaret": null,
+        "cocktail": null
+      }
+    },
+    {
+      "nom": {
+        "fr": "2e demi-salle",
+        "en": "Second half-hall"
+      },
+      "surface": "à confirmer",
+      "capacites": {
+        "u": null,
+        "theatre": null,
+        "reunion": null,
+        "cabaret": null,
+        "cocktail": null
+      }
     }
   ],
   "histoire": [
@@ -36,37 +85,193 @@
     }
   ],
   "ficheTechnique": [
-    { "label": { "fr": "Surface", "en": "Area" }, "valeur": { "fr": "Hall d’accueil 100 m² · Salle de réception 440 m²", "en": "Welcome hall 100 m² · Reception hall 440 m²" } },
-    { "label": { "fr": "Hauteur sous plafond", "en": "Ceiling height" }, "valeur": { "fr": "[à confirmer]", "en": "[tbc]" } },
-    { "label": { "fr": "Équipements", "en": "Equipment" }, "valeur": { "fr": "[à confirmer] Sonorisation, vidéoprojection, Wi-Fi, office traiteur", "en": "[tbc] Sound system, video projection, Wi-Fi, catering pantry" } },
-    { "label": { "fr": "Accessibilité", "en": "Accessibility" }, "valeur": { "fr": "[à confirmer] Accès PMR de plain-pied", "en": "[tbc] Step-free access" } },
-    { "label": { "fr": "Stationnement", "en": "Parking" }, "valeur": { "fr": "[à confirmer] Parking privé à proximité immédiate", "en": "[tbc] Private car park nearby" } },
-    { "label": { "fr": "Horaires", "en": "Opening hours" }, "valeur": { "fr": "[à confirmer] Jour et soirée, sur réservation", "en": "[tbc] Day and evening, by reservation" } }
+    {
+      "label": {
+        "fr": "Surface",
+        "en": "Area"
+      },
+      "valeur": {
+        "fr": "Hall d’accueil 100 m² · Salle de réception 440 m²",
+        "en": "Welcome hall 100 m² · Reception hall 440 m²"
+      }
+    },
+    {
+      "label": {
+        "fr": "Hauteur sous plafond",
+        "en": "Ceiling height"
+      },
+      "valeur": {
+        "fr": "[à confirmer]",
+        "en": "[tbc]"
+      }
+    },
+    {
+      "label": {
+        "fr": "Équipements",
+        "en": "Equipment"
+      },
+      "valeur": {
+        "fr": "[à confirmer] Sonorisation, vidéoprojection, Wi-Fi, office traiteur",
+        "en": "[tbc] Sound system, video projection, Wi-Fi, catering pantry"
+      }
+    },
+    {
+      "label": {
+        "fr": "Accessibilité",
+        "en": "Accessibility"
+      },
+      "valeur": {
+        "fr": "[à confirmer] Accès PMR de plain-pied",
+        "en": "[tbc] Step-free access"
+      }
+    },
+    {
+      "label": {
+        "fr": "Stationnement",
+        "en": "Parking"
+      },
+      "valeur": {
+        "fr": "[à confirmer] Parking privé à proximité immédiate",
+        "en": "[tbc] Private car park nearby"
+      }
+    },
+    {
+      "label": {
+        "fr": "Horaires",
+        "en": "Opening hours"
+      },
+      "valeur": {
+        "fr": "[à confirmer] Jour et soirée, sur réservation",
+        "en": "[tbc] Day and evening, by reservation"
+      }
+    }
   ],
   "prestations": [
-    { "fr": "Formules journées d'études", "en": "Study-day packages" },
-    { "fr": "Service traiteur partenaire", "en": "Partner catering service" },
-    { "fr": "Activités : visite du château, découverte du centre d'entraînement, baptême en sulky", "en": "Activities: castle tour, training-centre discovery, sulky ride" },
-    { "fr": "Mariages et réceptions privées avec IdéeParis", "en": "Weddings and private receptions with IdéeParis" }
+    {
+      "fr": "Formules journées d'études",
+      "en": "Study-day packages"
+    },
+    {
+      "fr": "Service traiteur partenaire",
+      "en": "Partner catering service"
+    },
+    {
+      "fr": "Activités : visite du château, découverte du centre d'entraînement, baptême en sulky",
+      "en": "Activities: castle tour, training-centre discovery, sulky ride"
+    },
+    {
+      "fr": "Mariages et réceptions privées avec IdéeParis",
+      "en": "Weddings and private receptions with IdéeParis"
+    }
   ],
   "acces": {
-    "fr": "[Texte provisoire] Domaine privé, accès sur réservation uniquement. Entrée véhicules et entrée piétons distinctes (coordonnées GPS à confirmer). À 15 km de Paris-Vincennes ; RER A Boissy-Saint-Léger puis bus Transdev.",
-    "en": "[Placeholder] Private estate, access by reservation only. Separate vehicle and pedestrian entrances (GPS to be confirmed). 15 km from Paris-Vincennes; RER A Boissy-Saint-Léger then Transdev bus."
+    "fr": "[Texte provisoire] Domaine privé. Pour l’Orangerie : après l’entrée du domaine, longer le château côté jardins jusqu’au parvis de l’Orangerie. Parking dédié à proximité. RER A Boissy-Saint-Léger puis bus Transdev.",
+    "en": "[Placeholder] Private estate. For the Orangery: after the estate entrance, follow the castle on the garden side to the Orangery forecourt. Dedicated parking nearby. RER A Boissy-Saint-Léger, then the Transdev bus."
   },
-  "exploitant": { "nom": { "fr": "IdéeParis (mariages et réceptions privées)", "en": "IdéeParis (weddings and private receptions)" }, "url": "#", "logo": "logo.ideeparis" },
+  "exploitant": {
+    "nom": {
+      "fr": "IdéeParis (mariages et réceptions privées)",
+      "en": "IdéeParis (weddings and private receptions)"
+    },
+    "url": "#",
+    "logo": "logo.ideeparis"
+  },
   "temoignages": [
-    { "citation": { "fr": "[Témoignage provisoire] Un cadre exceptionnel et une équipe aux petits soins pour notre séminaire annuel.", "en": "[Placeholder testimonial] An exceptional setting and an attentive team for our annual seminar." }, "auteur": { "fr": "[Entreprise cliente, à confirmer]", "en": "[Client company, to be confirmed]" } },
-    { "citation": { "fr": "[Témoignage provisoire] Nos invités parlent encore du dîner dans l'Orangerie face au château.", "en": "[Placeholder testimonial] Our guests still talk about the dinner in the Orangery facing the castle." }, "auteur": { "fr": "[Mariés, à confirmer]", "en": "[Couple, to be confirmed]" } }
+    {
+      "citation": {
+        "fr": "[Témoignage provisoire] Un cadre exceptionnel et une équipe aux petits soins pour notre séminaire annuel.",
+        "en": "[Placeholder testimonial] An exceptional setting and an attentive team for our annual seminar."
+      },
+      "auteur": {
+        "fr": "[Entreprise cliente, à confirmer]",
+        "en": "[Client company, to be confirmed]"
+      }
+    },
+    {
+      "citation": {
+        "fr": "[Témoignage provisoire] Nos invités parlent encore du dîner dans l'Orangerie face au château.",
+        "en": "[Placeholder testimonial] Our guests still talk about the dinner in the Orangery facing the castle."
+      },
+      "auteur": {
+        "fr": "[Mariés, à confirmer]",
+        "en": "[Couple, to be confirmed]"
+      }
+    }
   ],
   "images": {
-    "hero": { "src": "espaces/orangerie/interieur-du-Jardin-de-l-orangerie.jpg", "alt": { "fr": "Jardin de l’orangerie du Domaine de Grosbois", "en": "Orangery garden of Domaine de Grosbois" }, "credit": "[À COMPLÉTER]", "ratio": "21/9" },
-    "vignette": { "src": "espaces/orangerie/interieur-du-Jardin-de-l-orangerie.jpg", "alt": { "fr": "Jardin de l’orangerie du Domaine de Grosbois", "en": "Orangery garden of Domaine de Grosbois" }, "credit": "[À COMPLÉTER]", "ratio": "4/3" },
-    "scenographie": { "src": "espaces/orangerie/Salle-de-rception-de-l-orangerie-JLL-LeTROT.jpeg", "alt": { "fr": "Salle de réception de l’orangerie", "en": "Reception hall of the orangery" }, "credit": "JLL / LeTROT", "ratio": "16/9" },
+    "hero": {
+      "src": "espaces/orangerie/interieur-du-Jardin-de-l-orangerie.jpg",
+      "alt": {
+        "fr": "Jardin de l’orangerie du Domaine de Grosbois",
+        "en": "Orangery garden of Domaine de Grosbois"
+      },
+      "credit": "[À COMPLÉTER]",
+      "ratio": "21/9"
+    },
+    "vignette": {
+      "src": "espaces/orangerie/interieur-du-Jardin-de-l-orangerie.jpg",
+      "alt": {
+        "fr": "Jardin de l’orangerie du Domaine de Grosbois",
+        "en": "Orangery garden of Domaine de Grosbois"
+      },
+      "credit": "[À COMPLÉTER]",
+      "ratio": "4/3"
+    },
+    "scenographie": {
+      "src": "espaces/orangerie/Salle-de-rception-de-l-orangerie-JLL-LeTROT.jpeg",
+      "alt": {
+        "fr": "Salle de réception de l’orangerie",
+        "en": "Reception hall of the orangery"
+      },
+      "credit": "JLL / LeTROT",
+      "ratio": "16/9"
+    },
     "galerie": [
-      { "src": "espaces/orangerie/orangerie-config-theatre-01.jpg", "alt": { "fr": "Orangerie en configuration théâtre", "en": "Orangery in theatre layout" }, "credit": "[À COMPLÉTER]", "ratio": "4/3" },
-      { "src": "espaces/orangerie/orangerie-config-cocktail-01.jpg", "alt": { "fr": "Orangerie en configuration cocktail", "en": "Orangery in cocktail layout" }, "credit": "[À COMPLÉTER]", "ratio": "4/3" },
-      { "src": "espaces/orangerie/orangerie-config-banquet-01.jpg", "alt": { "fr": "Orangerie dressée pour un banquet", "en": "Orangery set for a banquet" }, "credit": "[À COMPLÉTER]", "ratio": "4/3" },
-      { "src": "espaces/orangerie/orangerie-jardin-01.jpg", "alt": { "fr": "Jardin devant l'Orangerie", "en": "Garden in front of the Orangery" }, "credit": "[À COMPLÉTER]", "ratio": "4/3" }
+      {
+        "src": "espaces/orangerie/orangerie-config-theatre-01.jpg",
+        "alt": {
+          "fr": "Orangerie en configuration théâtre",
+          "en": "Orangery in theatre layout"
+        },
+        "credit": "[À COMPLÉTER]",
+        "ratio": "4/3"
+      },
+      {
+        "src": "espaces/orangerie/orangerie-config-cocktail-01.jpg",
+        "alt": {
+          "fr": "Orangerie en configuration cocktail",
+          "en": "Orangery in cocktail layout"
+        },
+        "credit": "[À COMPLÉTER]",
+        "ratio": "4/3"
+      },
+      {
+        "src": "espaces/orangerie/orangerie-config-banquet-01.jpg",
+        "alt": {
+          "fr": "Orangerie dressée pour un banquet",
+          "en": "Orangery set for a banquet"
+        },
+        "credit": "[À COMPLÉTER]",
+        "ratio": "4/3"
+      },
+      {
+        "src": "espaces/orangerie/orangerie-jardin-01.jpg",
+        "alt": {
+          "fr": "Jardin devant l'Orangerie",
+          "en": "Garden in front of the Orangery"
+        },
+        "credit": "[À COMPLÉTER]",
+        "ratio": "4/3"
+      }
     ]
+  },
+  "gps": {
+    "lat": 48.7479,
+    "lng": 2.5286,
+    "provisoire": true,
+    "repere": {
+      "fr": "Accès véhicules jusqu’à l’Orangerie, côté jardins.",
+      "en": "Vehicle access to the Orangery, on the garden side."
+    }
   }
 }

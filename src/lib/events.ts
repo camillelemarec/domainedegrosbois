@@ -1,6 +1,17 @@
 import type { Lang } from '@/lib/i18n';
 
 export const EVENT_TYPES = ['visite-guidee', 'evenement', 'journee-speciale'] as const;
+export const VISIT_PLACES = ['chateau', 'centre', 'musee', 'domaine'] as const;
+export type VisitPlace = (typeof VISIT_PLACES)[number];
+
+const placeLabels: Record<VisitPlace, Record<Lang, string>> = {
+  chateau: { fr: 'Château', en: 'Castle' },
+  centre: { fr: 'Centre d’entraînement', en: 'Training centre' },
+  musee: { fr: 'Musée du trot', en: 'Trotting museum' },
+  domaine: { fr: 'Tout le domaine', en: 'Whole estate' },
+};
+
+export const visitPlaceLabel = (place: VisitPlace, lang: Lang) => placeLabels[place][lang];
 export const EVENT_AUDIENCES = ['tout-public', 'famille', 'groupe'] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 export type EventAudience = (typeof EVENT_AUDIENCES)[number];

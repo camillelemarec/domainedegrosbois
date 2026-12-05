@@ -1,0 +1,14 @@
+/*
+Theme Name: Domaine de Grosbois
+Theme URI: https://www.letrot.com/
+Author: SETF
+Description: Thème classique du Domaine de Grosbois, transposé depuis le prototype Astro. À déposer dans wp-content/themes/grosbois sur l’hébergement Digdeo. La prévisualisation du prototype reste le workflow GitHub Pages (.github/workflows/pages.yml). Ce thème n’est pas le site Astro.
+Version: 0.1.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.0
+Text Domain: grosbois
+Domain Path: /languages
+*/
+
+/* Les styles visibles sont dans assets/css/theme.css, chargé par functions.php. */

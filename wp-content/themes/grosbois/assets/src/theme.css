@@ -1,0 +1,11 @@
+/*
+ * Feuille compilée pour WordPress (Tailwind n’est pas exécuté sur Digdeo).
+ * Reconstruire : npm run theme:css
+ */
+@import "tailwindcss" source(none);
+@source "../..";
+
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./components.css";
+@import "./layout.css";

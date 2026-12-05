@@ -6,27 +6,27 @@
 import { localizePath, useTranslations, type Lang } from '@/lib/i18n';
 import Icon from '@/components/ui/Icon.astro';
 
-interface Props { lang: Lang; tone?: 'cream' | 'blue'; class?: string }
-const { lang, tone = 'cream', class: className = '' } = Astro.props;
+interface Props { lang: Lang; tone?: 'cream' | 'blue'; layout?: 'split' | 'center'; class?: string }
+const { lang, tone = 'cream', layout = 'split', class: className = '' } = Astro.props;
 const t = useTranslations(lang);
 const uid = `nl-${Math.random().toString(36).slice(2, 8)}`;
 const dark = tone === 'blue';
 ---
 
 <section class:list={[dark ? 'bg-bleu text-white' : 'bg-creme text-encre', className]} aria-labelledby={`${uid}-title`}>
-  <div class="container-site grid gap-8 py-12 lg:grid-cols-2 lg:items-center">
+  <div class:list={['container-site gap-8 py-12', layout === 'center' ? 'mx-auto max-w-3xl text-center' : 'grid lg:grid-cols-2 lg:items-center']}>
     <div>
-      <p class="eyebrow">{t('header.newsletter')}</p>
-      <h2 id={`${uid}-title`} class:list={['mt-2', dark && '!text-white']}>{t('newsletter.title')}</h2>
-      <p class:list={['mt-2 text-lg', dark ? 'text-white/85' : 'text-ardoise']}>{t('newsletter.text')}</p>
+      {layout === 'split' && <p class="eyebrow">{t('header.newsletter')}</p>}
+      <h2 id={`${uid}-title`} class:list={['mt-2 uppercase tracking-[0.18em]', dark && '!text-white']}>{t('newsletter.title')}</h2>
+      <p class:list={['mt-2 text-lg', dark ? 'text-white/85' : 'text-ardoise', layout === 'center' && 'mx-auto max-w-xl']}>{t('newsletter.text')}</p>
     </div>
     <form class="grid gap-3" novalidate data-newsletter-form>
       <div class="flex flex-col gap-2 sm:flex-row">
         <label for={`${uid}-email`} class="sr-only">{t('newsletter.email')}</label>
         <input id={`${uid}-email`} type="email" name="email" class="input flex-1 !text-encre" placeholder={t('newsletter.email')} autocomplete="email" required />
-        <button type="submit" class:list={['btn', dark ? 'btn-gold' : 'btn-primary']}><Icon name="mail" size={18} />{t('newsletter.submit')}</button>
+        <button type="submit" class:list={['btn btn-banner', layout === 'center' || dark ? 'btn-cta' : 'btn-primary']}>{t('newsletter.submit')}<Icon name="arrow-right" size={16} /></button>
       </div>
-      <label class="flex items-start gap-3 text-sm">
+      <label class:list={['flex items-start gap-3 text-left text-sm', layout === 'center' && 'mx-auto max-w-xl']}>
         <input type="checkbox" name="consent" class="checkbox" required />
         <span>{t('newsletter.consent')}</span>
       </label>

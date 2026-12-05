@@ -19,12 +19,19 @@ const query = Astro.url.searchParams;
 const requestedType = query.get('type');
 const visiteDemandee = query.get('visite') ?? '';
 const niveauDemande = query.get('niveau') ?? '';
-const typesVisite = new Set(['visite-individuelle', 'visite-groupe', 'visite-scolaire', 'visite-entreprise', 'privatisation']);
+const typesVisite = new Set(['visite-groupe', 'visite-scolaire', 'visite-entreprise', 'privatisation', 'renseignement']);
 const defaultType = requestedType && typesVisite.has(requestedType)
   ? requestedType
   : contexte === 'privatisation'
     ? 'privatisation'
     : 'visite-groupe';
+const parcoursDefault = defaultType === 'privatisation' || defaultType === 'visite-entreprise'
+  ? 'privatisation'
+  : defaultType === 'visite-scolaire'
+    ? 'visite-scolaire'
+    : defaultType === 'renseignement'
+      ? 'renseignement'
+      : 'visite-groupe';
 const schoolVisits = visitesFormulaire(lang);
 const visiteChoisie = schoolVisits.find((visite) => visite.id === visiteDemandee);
 const copy = {
@@ -152,37 +159,37 @@ const spaceBase = localizePath('/privatiser/espaces/', lang);
         data-space-base={spaceBase}
       >
         <fieldset class="space-y-3">
-          <legend class="font-display text-2xl text-bleu">{t('quote.reason')} <span class="text-brique">*</span></legend>
+          <legend class="font-display text-2xl text-bleu">{t('quote.parcours')} <span class="text-brique">*</span></legend>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="choice-card">
-              <input class="checkbox" type="radio" name="motif" value="renseignement" />
-              <span><span class="block font-semibold text-nuit">{t('quote.info')}</span><span class="mt-1 block text-sm text-ardoise">{t('quote.infoHelp')}</span></span>
+              <input class="checkbox" type="radio" name="parcours" value="visite-groupe" checked={parcoursDefault === 'visite-groupe'} />
+              <span class="font-semibold text-nuit">{t('quote.typeAdults')}</span>
             </label>
             <label class="choice-card">
-              <input class="checkbox" type="radio" name="motif" value="reservation" checked />
-              <span><span class="block font-semibold text-nuit">{t('quote.booking')}</span><span class="mt-1 block text-sm text-ardoise">{t('quote.bookingHelp')}</span></span>
+              <input class="checkbox" type="radio" name="parcours" value="visite-scolaire" checked={parcoursDefault === 'visite-scolaire'} />
+              <span class="font-semibold text-nuit">{t('quote.typeSchool')}</span>
+            </label>
+            <label class="choice-card">
+              <input class="checkbox" type="radio" name="parcours" value="privatisation" checked={parcoursDefault === 'privatisation'} />
+              <span class="font-semibold text-nuit">{t('quote.typeHire')}</span>
+            </label>
+            <label class="choice-card">
+              <input class="checkbox" type="radio" name="parcours" value="renseignement" checked={parcoursDefault === 'renseignement'} />
+              <span class="font-semibold text-nuit">{t('quote.typeEnquiry')}</span>
             </label>
           </div>
+          <input type="hidden" name="motif" id="quote-motif" value={parcoursDefault === 'renseignement' ? 'renseignement' : 'reservation'} />
+          <input type="hidden" name="type" id="quote-type" value={parcoursDefault === 'renseignement' ? 'visite-groupe' : parcoursDefault} />
           <p id="erreur-motif" class="field-error" hidden></p>
         </fieldset>
 
         <fieldset class="space-y-4">
           <legend class="font-display text-2xl text-bleu">{t('quote.project')}</legend>
           <div class="grid gap-4 md:grid-cols-2">
-            <label class="field md:col-span-2">
-              <span class="field-label">{t('quote.type')} <span class="text-brique">*</span></span>
-              <select class="select" name="type" id="quote-type">
-                <option value="visite-individuelle" selected={defaultType === 'visite-individuelle'}>{t('quote.typeIndividual')}</option>
-                <option value="visite-groupe" selected={defaultType === 'visite-groupe'}>{t('quote.typeAdults')}</option>
-                <option value="visite-scolaire" selected={defaultType === 'visite-scolaire'}>{t('quote.typeSchool')}</option>
-                <option value="visite-entreprise" selected={defaultType === 'visite-entreprise'}>{t('quote.typeCompany')}</option>
-                <option value="privatisation" selected={defaultType === 'privatisation'}>{t('quote.typeHire')}</option>
-              </select>
-            </label>
-            <p id="quote-hire-link" class="md:col-span-2" hidden={defaultType !== 'privatisation'}>
+            <p id="quote-hire-link" class="md:col-span-2" hidden={parcoursDefault !== 'privatisation'}>
               <a id="quote-hire-anchor" href={spacesHome} class="font-semibold text-bleu underline underline-offset-4">{t('quote.hireLink')}</a>
             </p>
-            <label class="field md:col-span-2" id="quote-espace-field" hidden={defaultType !== 'privatisation'}>
+            <label class="field md:col-span-2" id="quote-espace-field" hidden={parcoursDefault !== 'privatisation'}>
               <span class="field-label">{t('quote.venue')} <span class="text-brique">*</span></span>
               <select class="select" name="espace" id="quote-espace">
                 <option value="">{t('quote.chooseVenue')}</option>
@@ -233,7 +240,7 @@ const spaceBase = localizePath('/privatiser/espaces/', lang);
               <label class="choice-card"><input class="checkbox" type="checkbox" name="restauration" /><span class="text-sm">{t('quote.catering')}</span></label>
             </div>
           </div>
-          <div id="quote-school" class="space-y-4" hidden={defaultType !== 'visite-scolaire'}>
+          <div id="quote-school" class="space-y-4" hidden={parcoursDefault !== 'visite-scolaire'}>
             <p>
               <a href={schoolHref} class="font-semibold text-bleu underline underline-offset-4">{t('quote.schoolLink')}</a>
             </p>
@@ -406,6 +413,11 @@ const spaceBase = localizePath('/privatiser/espaces/', lang);
               <input class="input" name="facturation" autocomplete="billing street-address" />
               <span class="field-hint">{t('quote.billingHint')}</span>
             </label>
+            <label class="field" id="quote-siret-field">
+              <span class="field-label">{t('quote.siret')}</span>
+              <input class="input" name="siret" id="quote-siret" inputmode="numeric" autocomplete="off" />
+              <span class="field-hint">{t('quote.siretHint')}</span>
+            </label>
           </div>
         </fieldset>
 
@@ -481,21 +493,36 @@ const spaceBase = localizePath('/privatiser/espaces/', lang);
 
   const form = document.querySelector<HTMLFormElement>('#quote-form');
   const result = document.querySelector<HTMLElement>('#quote-result');
-  const typeSelect = document.querySelector<HTMLSelectElement>('#quote-type');
+  const typeSelect = document.querySelector<HTMLInputElement>('#quote-type');
+  const motifInput = document.querySelector<HTMLInputElement>('#quote-motif');
   const espaceField = document.querySelector<HTMLElement>('#quote-espace-field');
   const espaceSelect = document.querySelector<HTMLSelectElement>('#quote-espace');
-  if (!form || !result || !typeSelect || !espaceField || !espaceSelect) throw new Error('formulaire incomplet');
+  if (!form || !result || !typeSelect || !motifInput || !espaceField || !espaceSelect) throw new Error('formulaire incomplet');
 
   const params = new URLSearchParams(location.search);
+  const parcoursRadios = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="parcours"]'));
+  function applyParcours(parcours: string) {
+    const info = parcours === 'renseignement';
+    motifInput.value = info ? 'renseignement' : 'reservation';
+    typeSelect.value = info ? 'visite-groupe' : parcours;
+  }
   const espaceParam = params.get('espace');
+  const typeParam = params.get('type');
+  const mapped = typeParam === 'visite-entreprise' ? 'privatisation' : typeParam === 'renseignement' ? 'renseignement' : typeParam;
+  const initial = espaceParam
+    ? 'privatisation'
+    : parcoursRadios.some((radio) => radio.value === mapped)
+      ? mapped
+      : params.get('motif') === 'renseignement'
+        ? 'renseignement'
+        : '';
+  if (initial) {
+    const radio = parcoursRadios.find((item) => item.value === initial);
+    if (radio) radio.checked = true;
+    applyParcours(initial);
+  }
   if (espaceParam && espaceSelect.querySelector(`option[value="${CSS.escape(espaceParam)}"]`)) {
-    typeSelect.value = 'privatisation';
     espaceSelect.value = espaceParam;
-  } else {
-    const typeParam = params.get('type');
-    if (typeParam && typeSelect.querySelector(`option[value="${CSS.escape(typeParam)}"]`)) {
-      typeSelect.value = typeParam;
-    }
   }
 
   type CatalogItem = { id: string; label: string };
@@ -588,8 +615,10 @@ const spaceBase = localizePath('/privatiser/espaces/', lang);
     if (afasec) afasec.hidden = !school || value('repas') !== 'afasec';
   }
 
-  form.querySelectorAll('input[name="motif"]').forEach((input) => input.addEventListener('change', syncForm));
-  typeSelect.addEventListener('change', syncForm);
+  form.querySelectorAll('input[name="parcours"]').forEach((input) => input.addEventListener('change', () => {
+    applyParcours((input as HTMLInputElement).value);
+    syncForm();
+  }));
   espaceSelect.addEventListener('change', syncForm);
   niveauSelect.addEventListener('change', syncForm);
   visiteSelect.addEventListener('change', syncForm);

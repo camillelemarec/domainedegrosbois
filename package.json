@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:images": "node scripts/check-images.mjs",
-    "screenshots": "node scripts/export-screens.mjs"
+    "screenshots": "node scripts/export-screens.mjs",
+    "theme:css": "node scripts/build-theme-css.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^10.1.4",

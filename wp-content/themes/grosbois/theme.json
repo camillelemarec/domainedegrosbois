@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "typography": {
+      "customFontSize": false,
+      "dropCap": false,
+      "fontFamilies": [],
+      "fontStyle": false,
+      "fontWeight": false,
+      "letterSpacing": false,
+      "textDecoration": false,
+      "textTransform": false
+    },
+    "color": {
+      "custom": false,
+      "customDuotone": false,
+      "customGradient": false,
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "marine", "color": "#0e2744", "name": "Bleu marine" },
+        { "slug": "creme", "color": "#f6f1e6", "name": "Crème" },
+        { "slug": "rouille", "color": "#c45c2e", "name": "Rouge rouille" }
+      ]
+    }
+  }
+}

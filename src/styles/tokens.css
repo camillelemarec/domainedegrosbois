@@ -1,44 +1,45 @@
 /*
- * Design tokens : source unique de la charte (à transposer dans `theme.json` du thème WordPress).
- * Valeurs SETF 2023 lues sur le nuancier du cahier des charges (p.6) : à confirmer avec la charte officielle.
- * Palette « château » (p.7) : propositions à valider (brique, ardoise, sable, doré, rouge sombre).
+ * Charte retenue : trois couleurs.
+ * Bleu marine (LeTROT), crème chaud, rouge rouille / brique.
+ * Le gris ardoise et le doré ocre ne font plus partie de la palette.
+ * Les anciens noms (--color-gold, --color-slate) restent des alias pour ne pas casser les gabarits.
  */
 :root {
   /* --- Palette du Domaine ------------------------------------------------- */
-  --color-setf-blue: #3e4e65;        /* bleu gris foncé : titres, liens */
-  --color-setf-navy: #081623;        /* bleu foncé : footer, fonds forts */
-  --color-setf-blue-light: #e4e8ee;  /* lavis du bleu gris clair : fonds doux, bordures */
-  --color-setf-grey-light: #eef1f5;  /* fonds de section */
-  --color-setf-red: #5f2f2d;         /* rouge sombre */
-  --color-setf-red-light: #8a4540;
+  --color-setf-blue: #0e2744;
+  --color-setf-navy: #0e2744;
+  --color-setf-blue-light: #e6dcc8;
+  --color-setf-grey-light: #f3eee4;
+  --color-setf-red: #8d3b2a;
+  --color-setf-red-light: #a84b32;
 
-  --color-brick: #c7705c;            /* brique */
-  --color-brick-dark: #a85a48;       /* brique au survol */
-  --color-slate: #3e4e65;            /* bleu gris foncé : textes secondaires */
-  --color-slate-light: #76869d;      /* bleu gris clair : bordures, pictos */
-  --color-slate-roof: #677076;       /* ardoise du toit, cour d'honneur (photo JLL) */
-  --color-sand: #d4c9b3;             /* beige sable */
-  --color-sand-light: #f6f1e8;       /* beige sable éclairci */
-  --color-gold: #e8d497;             /* doré : bouton billetterie */
-  --color-gold-hover: #dcc98a;
-  --color-gold-dark: #7a6232;        /* doré assombri, lisible sur fond clair */
-  --color-wine: #5f2f2d;             /* rouge sombre */
-  --color-ink: #081623;              /* texte principal */
+  --color-brick: #c45c2e;
+  --color-brick-dark: #a34722;
+  --color-slate: #16365c;
+  --color-slate-light: #cfc4b2;
+  --color-slate-roof: #0e2744;
+  --color-sand: #e4d8c4;
+  --color-sand-light: #f6f1e6;
+  --color-gold: #c45c2e;
+  --color-gold-hover: #a34722;
+  --color-gold-dark: #8d3b2a;
+  --color-wine: #8d3b2a;
+  --color-ink: #0e2744;
   --color-white: #ffffff;
 
   /* --- Sémantique --------------------------------------------------------- */
-  --color-bg: var(--color-white);
+  --color-bg: var(--color-sand-light);
   --color-bg-muted: var(--color-setf-grey-light);
   --color-bg-warm: var(--color-sand-light);
   --color-text: var(--color-ink);
   --color-text-muted: var(--color-slate);
-  --color-primary: var(--color-setf-blue);
-  --color-primary-hover: var(--color-setf-navy);
-  --color-accent: var(--color-gold);
-  --color-accent-hover: var(--color-gold-dark);
-  --color-cta: var(--color-brick);          /* CTA devis bien contrasté (p.17) */
+  --color-primary: var(--color-setf-navy);
+  --color-primary-hover: #08182c;
+  --color-accent: var(--color-brick);
+  --color-accent-hover: var(--color-brick-dark);
+  --color-cta: var(--color-brick);
   --color-cta-hover: var(--color-brick-dark);
-  --color-focus: var(--color-gold-dark);
+  --color-focus: var(--color-brick-dark);
   --color-error: #b3001b;                   /* dérivé du rouge SETF, contraste AA sur blanc */
   --color-success: #1f6f43;
 
@@ -72,5 +73,5 @@
   --shadow-md: 0 8px 24px rgb(2 30 65 / 0.12);
   --shadow-lg: 0 20px 48px rgb(2 30 65 / 0.18);
   --tap-target: 2.75rem;       /* 44px : cibles tactiles */
-  --header-height: 5.75rem;
+  --header-height: 8.75rem;
 }

@@ -1,0 +1,74 @@
+{
+  "_note": "Prototype du 25/10 : seuls l'accueil, l'agenda, les fiches espaces et le devis sont des pages. Les autres entrées restent visibles, sans lien.",
+  "main": [
+    {
+      "id": "privatiser",
+      "label": "nav.privatiser",
+      "href": "/#espaces",
+      "highlight": true,
+      "children": [
+        { "fr": "Nos espaces", "en": "Our venues", "href": "/#espaces", "heading": true },
+        { "fr": "Espace Affaires", "en": "Business Centre", "href": "/privatiser/espaces/espace-affaires/" },
+        { "fr": "Musée du trot", "en": "Trotting museum", "href": "/privatiser/espaces/musee-du-trot/" },
+        { "fr": "Château", "en": "Castle", "href": "/privatiser/espaces/chateau/" },
+        { "fr": "Orangerie", "en": "Orangery", "href": "/privatiser/espaces/orangerie/" },
+        { "fr": "Piste couverte", "en": "Indoor track", "href": "/privatiser/espaces/piste-couverte/" },
+        { "fr": "Espaces verts", "en": "Grounds", "href": "/privatiser/espaces/espaces-verts/" },
+        { "fr": "Prestations", "en": "Services", "href": "" },
+        { "fr": "Tournages & shootings", "en": "Film & photo shoots", "href": "" },
+        { "fr": "Demander un devis", "en": "Request a quote", "href": "/privatiser/demande-de-devis/", "cta": true }
+      ]
+    },
+    {
+      "id": "visiter",
+      "label": "nav.visiter",
+      "href": "",
+      "children": [
+        { "fr": "Agenda & billetterie", "en": "Events & tickets", "href": "/agenda/" },
+        { "fr": "Visiteurs individuels", "en": "Individual visitors", "href": "" },
+        { "fr": "Groupes adultes", "en": "Adult groups", "href": "" },
+        { "fr": "Scolaires & enfants", "en": "Schools & children", "href": "/visiter/scolaires/" },
+        { "fr": "Entreprises & team-building", "en": "Companies & team-building", "href": "" },
+        { "fr": "Réserver une visite", "en": "Book a visit", "href": "/visiter/reserver/", "cta": true }
+      ]
+    },
+    {
+      "id": "decouvrir",
+      "label": "nav.decouvrir",
+      "href": "",
+      "children": [
+        { "fr": "Le château", "en": "The castle", "href": "" },
+        { "fr": "Le centre d'entraînement", "en": "The training centre", "href": "" },
+        { "fr": "Le musée du trot", "en": "The trotting museum", "href": "" },
+        { "fr": "Boutique LeTROT", "en": "LeTROT shop", "href": "https://boutique.letrot.com/", "external": true }
+      ]
+    },
+    {
+      "id": "infos",
+      "label": "nav.infos",
+      "href": "/infos-pratiques/",
+      "children": []
+    },
+    {
+      "id": "suivre",
+      "label": "nav.suivre",
+      "href": "/nous-suivre/",
+      "children": []
+    }
+  ],
+  "footer": [
+    { "label": "nav.decouvrir", "href": "" },
+    { "label": "nav.visiter", "href": "/agenda/" },
+    { "label": "nav.privatiser", "href": "/#espaces" },
+    { "label": "header.tickets", "href": "/agenda/" },
+    { "label": "pages.news", "href": "/nous-suivre/" },
+    { "label": "footer.team", "href": "/grosbois-et-vous/" },
+    { "label": "footer.commitments", "href": "/grosbois-et-vous/" },
+    { "label": "footer.partners", "href": "" },
+    { "label": "nav.infos", "href": "/infos-pratiques/" },
+    { "label": "footer.sitemap", "href": "" },
+    { "label": "nav.grosbois", "href": "/grosbois-et-vous/" },
+    { "label": "footer.legal", "href": "" },
+    { "label": "footer.privacy", "href": "" }
+  ]
+}

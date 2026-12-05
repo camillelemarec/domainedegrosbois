@@ -43,10 +43,10 @@ export const images = {
 
   // --- Accueil ---------------------------------------------------------------
   'accueil.hero': {
-    src: 'accueil/ChateaudeGrosboisetsulky.jpg',
+    src: 'chateau/20160809_154103JLL_8989.jpg',
     alt: {
-      fr: 'Château de Grosbois et sulky attelé traversant la cour',
-      en: 'Grosbois castle and a harnessed sulky crossing the courtyard',
+      fr: 'Façade du château de Grosbois',
+      en: 'Facade of the Grosbois castle',
     },
     credit: CREDIT_TODO,
     ratio: '21/9',
