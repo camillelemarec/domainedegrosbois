@@ -1,14 +1,8 @@
 @import './tokens.css';
 
-/* Polices auto-hébergées (pas d'appel à un CDN tiers avant consentement). */
-@import '@fontsource/eb-garamond/400.css';
-@import '@fontsource/eb-garamond/500.css';
-@import '@fontsource/eb-garamond/600.css';
-@import '@fontsource/eb-garamond/400-italic.css';
-@import '@fontsource/cormorant-garamond/500.css';
-@import '@fontsource/cormorant-garamond/600.css';
-@import '@fontsource/cormorant-garamond/500-italic.css';
-@import '@fontsource/cormorant-garamond/600-italic.css';
+/* Polices dans public/fonts : le build les copie telles quelles.
+   Les @import @fontsource laissaient des url(./files/…) jamais émises, donc 404 sur GitHub Pages. */
+@import './fonts.css';
 
 @import 'tailwindcss';
 
