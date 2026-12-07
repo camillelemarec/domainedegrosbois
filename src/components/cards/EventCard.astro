@@ -20,6 +20,7 @@ const longDate = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeri
   + (end ? ` → ${new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(end)}` : '');
 const time = d.heureDebut ? `${d.heureDebut}${d.heureFin ? ` – ${d.heureFin}` : ''}` : undefined;
 const price = d.prix === null ? t('common.free') : `${t('common.from')} ${formatPrice(d.prix, lang)}`;
+const withoutLabel = (value: string) => value.replace(/^\s*\[(?:Texte provisoire|Tarif provisoire|Placeholder(?: price)?)\]\s*/i, '');
 const titre = d.titre[lang] ?? d.titre.fr;
 const court = d.titreCourt?.[lang] ?? d.titreCourt?.fr ?? titre;
 const sousTitre = d.sousTitre?.[lang] ?? d.sousTitre?.fr ?? '';
@@ -44,10 +45,11 @@ const dark = tone === 'dark';
         <span class="text-xs font-semibold uppercase tracking-wider text-brique-fonce">{month}</span>
       </time>
     )}
-    <div class="absolute right-3 top-3 flex flex-col items-end gap-1">
-      {d.complet && <span class="badge badge-brick">{t('common.soldOut')}</span>}
-      {!dark && d.provisoire && <span class="badge badge-provisional">{t('common.example')}</span>}
-    </div>
+    {d.complet && (
+      <div class="absolute right-3 top-3 flex flex-col items-end gap-1">
+        <span class="badge badge-brick">{t('common.soldOut')}</span>
+      </div>
+    )}
   </div>
   <div class:list={['flex flex-1 flex-col gap-2', dark ? 'px-1 py-4 text-center' : 'p-5']}>
     {!dark && <p class="text-xs font-semibold uppercase tracking-[0.12em] text-dore-fonce">{eventTypeLabel(d.type, lang)} · {eventAudienceLabel(d.public, lang)}</p>}
@@ -61,7 +63,7 @@ const dark = tone === 'dark';
       {time && <li class="flex items-center gap-2"><Icon name="clock" size={16} class="shrink-0 text-ardoise-clair" />{time}</li>}
       <li class="flex items-center gap-2"><Icon name="map-pin" size={16} class="shrink-0 text-ardoise-clair" />{d.lieu[lang] ?? d.lieu.fr}</li>
     </ul>}
-    {!compact && <p class="text-sm leading-relaxed text-ardoise">{d.description[lang] ?? d.description.fr}</p>}
+    {!compact && <p class="text-sm leading-relaxed text-ardoise">{withoutLabel(d.description[lang] ?? d.description.fr)}</p>}
     {!dark && <div class="mt-auto flex items-center justify-between gap-3 pt-3">
       <span class="font-semibold text-nuit">{price}</span>
       {d.complet ? (

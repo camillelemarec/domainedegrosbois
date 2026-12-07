@@ -6,6 +6,7 @@ import { mediaFileOnBucket } from '@/lib/media';
 
 export const prerender = false;
 
+
 const TYPES: Record<string, string> = {
   jpg: 'image/jpeg',
   jpeg: 'image/jpeg',

@@ -7,6 +7,7 @@ import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Img from '@/components/media/Img.astro';
 import Icon from '@/components/ui/Icon.astro';
 import type { ImageEntry } from '@/data/images';
+import { bucketImages } from '@/data/bucket-images';
 import { centreEntrainementData, PHOTO_CREDIT_GLOBAL } from '@/data/lot1';
 import { localizePath, pick, useTranslations, type Lang } from '@/lib/i18n';
 
@@ -42,14 +43,13 @@ const activityImages: Record<string, ImageEntry> = {
     ratio: '16/9',
   },
   'rencontre-pro': {
-    src: 'espaces/espace-affaires/Cour-des-ferme-JLL-LeTROT.jpg',
-    alt: { fr: 'Cour de la ferme du domaine', en: 'Farm courtyard of the estate' },
-    credit: 'JLL / LeTROT',
+    src: bucketImages.rencontre,
+    alt: { fr: 'Rencontre avec un professionnel du centre d’entraînement', en: 'Meeting a professional at the training centre' },
     ratio: '16/9',
   },
   'bapteme-roadcar': {
-    src: 'espaces/piste-couverte/Mange-aujourd-hui.jpg',
-    alt: { fr: 'Manège du Domaine de Grosbois', en: 'Riding hall at Domaine de Grosbois' },
+    src: bucketImages.roadcar,
+    alt: { fr: 'Baptême de roadcar sur les pistes de Grosbois', en: 'Roadcar ride on the Grosbois tracks' },
     ratio: '16/9',
   },
   'visite-chateau-musee': {

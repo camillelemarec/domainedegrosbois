@@ -7,6 +7,7 @@ import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Img from '@/components/media/Img.astro';
 import Icon from '@/components/ui/Icon.astro';
 import type { ImageEntry } from '@/data/images';
+import { bucketImages } from '@/data/bucket-images';
 import { infosPratiquesData, PHOTO_CREDIT_GLOBAL } from '@/data/lot1';
 import { localizePath, pick, useTranslations, type Lang } from '@/lib/i18n';
 
@@ -27,6 +28,15 @@ const aerial: ImageEntry = {
   credit: 'LeTROT',
   ratio: '21/9',
 };
+
+const rerLogo: ImageEntry = {
+  src: bucketImages.rerA,
+  alt: { fr: 'Logo du RER A', en: 'RER A logo' },
+  ratio: '1/1',
+};
+
+const mapsQuery = encodeURIComponent(infosPratiquesData.roadAccess.gpsAddress);
+const mapsEmbed = `https://maps.google.com/maps?q=${mapsQuery}&z=15&hl=${lang}&output=embed`;
 
 const cour: ImageEntry = {
   src: 'espaces/chateau/cour-d-honneur-du-chteau-JLL-LeTROT.jpg',
@@ -77,45 +87,25 @@ const cour: ImageEntry = {
       <p class="mt-2 max-w-3xl font-display text-3xl text-nuit md:text-4xl">
         {infosPratiquesData.roadAccess.gpsAddress}
       </p>
-      <p class="mt-4 flex max-w-2xl items-start gap-3 text-sm text-nuit">
-        <Icon name="info" size={18} class="mt-0.5 shrink-0 text-bleu" />
-        <span>
-          <span class="font-semibold">{pick(infosPratiquesData.roadAccess.homonymWarningTitle, lang)}. </span>
-          {pick(infosPratiquesData.roadAccess.homonymWarningText, lang)}
-        </span>
-      </p>
-
-      <div class="mt-14 grid gap-14 md:grid-cols-2 md:gap-20">
-        <div>
-          <h3>{pick(infosPratiquesData.roadAccess.fromParisTitle, lang)}</h3>
-          <ol class="route-steps">
-            {infosPratiquesData.roadAccess.fromParisSteps.map((step, index) => (
-              <li>
-                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <span>{pick(step, lang)}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <h3>{pick(infosPratiquesData.roadAccess.fromProvinceTitle, lang)}</h3>
-          <ol class="route-steps">
-            {infosPratiquesData.roadAccess.fromProvinceSteps.map((step, index) => (
-              <li>
-                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <span>{pick(step, lang)}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+      <iframe
+        class="mt-8 h-[26rem] w-full"
+        title={lang === 'fr' ? `Carte : ${infosPratiquesData.roadAccess.gpsAddress}` : `Map: ${infosPratiquesData.roadAccess.gpsAddress}`}
+        src={mapsEmbed}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
 
       <div class="mt-16 border-t border-bleu-clair pt-12">
         <h3>{pick(infosPratiquesData.transitAndPedestrian.title, lang)}</h3>
         <dl class="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {infosPratiquesData.transitAndPedestrian.items.map((item) => (
             <div>
-              <dt class="font-display text-2xl text-nuit">{pick(item.label, lang)}</dt>
+              <dt class="flex items-center gap-3 font-display text-2xl text-nuit">
+                {item.label.fr === 'RER A' && (
+                  <Img image={rerLogo} lang={lang} ratio="1/1" fit="contain" class="h-11 w-11 shrink-0" />
+                )}
+                {pick(item.label, lang)}
+              </dt>
               <dd class="mt-2 max-w-md text-ardoise">
                 {pick(item.text, lang)}
                 {item.url && (
@@ -270,23 +260,3 @@ const cour: ImageEntry = {
     ]}
   />
 </BaseLayout>
-
-<style>
-  .route-steps {
-    margin: 1.75rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .route-steps li {
-    display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr);
-    gap: 0.75rem;
-    align-items: baseline;
-  }
-  .route-steps li + li { margin-top: 1.25rem; }
-  .route-steps li > span:first-child {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    color: var(--color-gold-dark);
-  }
-</style>

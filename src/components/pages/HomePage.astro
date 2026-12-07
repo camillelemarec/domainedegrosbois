@@ -11,6 +11,7 @@ import Img from '@/components/media/Img.astro';
 import Icon from '@/components/ui/Icon.astro';
 import NewsletterForm from '@/components/forms/NewsletterForm.astro';
 import site from '@/data/site.json';
+import { eventStillCurrent } from '@/lib/events';
 import { localizePath, useTranslations, type Lang } from '@/lib/i18n';
 import type { ImageEntry } from '@/data/images';
 
@@ -19,7 +20,10 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const l = (p: string) => localizePath(p, lang);
 
-const evenements = (await getCollection('evenements')).sort((a, b) => a.data.dateDebut.localeCompare(b.data.dateDebut)).slice(0, 3);
+const evenements = (await getCollection('evenements'))
+  .filter((event) => eventStillCurrent(event.data.dateDebut, event.data.dateFin))
+  .sort((a, b) => a.data.dateDebut.localeCompare(b.data.dateDebut))
+  .slice(0, 3);
 const espaces = (await getCollection('espaces')).sort((a, b) => a.data.ordre - b.data.ordre);
 
 const pillars: { href: string; title: string; text: string; image: ImageEntry; reveal?: boolean }[] = [

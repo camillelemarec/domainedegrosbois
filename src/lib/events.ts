@@ -33,6 +33,18 @@ export const eventAudienceLabel = (audience: EventAudience, lang: Lang) => audie
 /** Clé « AAAA-MM » utilisée par le filtre par mois. */
 export const monthKey = (iso: string) => iso.slice(0, 7);
 
+/** Vrai tant que le dernier jour de l’événement n’est pas passé (fuseau de Paris). */
+export function eventStillCurrent(dateDebut: string, dateFin?: string, now = new Date()): boolean {
+  const end = (dateFin && dateFin.length >= 10 ? dateFin : dateDebut).slice(0, 10);
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Paris',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+  return end >= today;
+}
+
 export function monthLabel(key: string, lang: Lang): string {
   const [y, m] = key.split('-').map(Number);
   const label = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1));

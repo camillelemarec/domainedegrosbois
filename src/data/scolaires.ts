@@ -8,7 +8,8 @@
  * « visite » dont chaque entrée devient une page enfant de Visiter.
  * Les textes restent bilingues ici, comme les fiches d’espaces.
  */
-import type { ImageKey } from '@/data/images';
+import type { ImageEntry, ImageKey } from '@/data/images';
+import { bucketImages } from '@/data/bucket-images';
 import type { Lang } from '@/lib/i18n';
 
 export type CycleId = 'maternelle' | 'elementaire' | 'college' | 'lycee';
@@ -43,7 +44,7 @@ export interface Activite {
   themes: LangText[];
   /** Tarif TTC de la visite, par enfant. */
   tarif: number;
-  image: ImageKey;
+  image: ImageKey | ImageEntry;
   note?: LangText;
   alias?: LangText;
   ateliers: Atelier[];
@@ -152,7 +153,11 @@ export const activites: Activite[] = [
       { fr: 'Histoire, XIXe siècle', en: 'History, 19th century' },
     ],
     tarif: 13.5,
-    image: 'accueil.entree-visites',
+    image: {
+      src: bucketImages.marionnettes,
+      alt: { fr: 'Marionnettes au château de Grosbois', en: 'Puppets at Grosbois castle' },
+      ratio: '16/9',
+    },
     ateliers: [
       {
         titre: { fr: 'Fabrique ta marionnette', en: 'Make your puppet' },
@@ -347,7 +352,11 @@ export const activites: Activite[] = [
       { fr: 'Français', en: 'French' },
     ],
     tarif: 13.5,
-    image: 'chateau.grilles',
+    image: {
+      src: bucketImages.marengo,
+      alt: { fr: 'Enquête « Où est passé Marengo ? » dans les douves', en: '“Where has Marengo gone?” in the castle moat' },
+      ratio: '16/9',
+    },
     ateliers: [],
     reservation: { niveau: 'primaire', visite: 'marengo' },
   },
@@ -514,7 +523,11 @@ export const activites: Activite[] = [
       { fr: 'Mathématiques', en: 'Mathematics' },
     ],
     tarif: 13.5,
-    image: 'chateau.grilles',
+    image: {
+      src: bucketImages.paysage,
+      alt: { fr: 'Jeu de piste « En quête de paysage » dans le parc', en: '“Looking for the landscape” trail in the park' },
+      ratio: '16/9',
+    },
     note: {
       fr: 'À privilégier aux beaux jours.',
       en: 'Best in fine weather.',

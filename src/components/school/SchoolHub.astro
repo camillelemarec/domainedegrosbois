@@ -181,7 +181,11 @@ const faits = [
             </ul>
           </div>
         </div>
-        <aside class="rounded-md bg-bleu p-6 text-white lg:sticky lg:top-28">
+        <div class="lg:sticky lg:top-28">
+          <a href="/documents/brochure-scolaires-2026-2027.pdf" class="btn btn-outline mb-4 w-full" download>
+            <Icon name="download" size={18} />{t('school.downloadBrochure')}
+          </a>
+        <aside class="rounded-md bg-bleu p-6 text-white">
           <p class="eyebrow !text-dore">{t('school.contactRole')}</p>
           <h3 class="mt-3 !text-white">{contactScolaire.nom}</h3>
           <ul class="mt-5 space-y-3 text-sm">
@@ -201,6 +205,7 @@ const faits = [
           </address>
           <a href={reserver} class="btn btn-cta mt-6">{t('school.book')}</a>
         </aside>
+        </div>
       </div>
     </div>
   </section>
