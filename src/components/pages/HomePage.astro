@@ -73,15 +73,15 @@ const preparations = [
     variant="full"
     align="center"
     objectPosition="center 42%"
-    title={t('home.heroTitle')}
-    subtitle={t('home.heroSubtitle')}
+    title={site.name}
   >
-    <a href="#espaces" class="btn btn-cta btn-banner mt-8">{t('home.heroCta')}<Icon name="arrow-right" size={18} /></a>
+    <a href="#piliers" class="btn btn-cta btn-banner mt-8">{t('home.heroCta')}<Icon name="arrow-right" size={18} /></a>
   </Hero>
 
   <section class="section home-pillars" id="espaces" aria-label={t('home.facetsTitle')}>
     <div class="container-site">
-      <ul class="grid gap-10 md:grid-cols-3 md:gap-8">
+      <p class="home-tagline">{t('home.heroTitle')}</p>
+      <ul id="piliers" class="scroll-mt-36 grid gap-10 md:grid-cols-3 md:gap-8">
         {pillars.map((pillar) => (
           <li>
             <a href={l(pillar.href)} class:list={['group block text-center', pillar.reveal && 'pillar-privatiser']}>
@@ -180,6 +180,19 @@ const preparations = [
     text-decoration: none;
   }
   .home-prepare-link:hover { color: var(--color-brick-dark); }
+  .home-pillars { padding-top: clamp(1.75rem, 4vw, 2.75rem); }
+  .home-tagline {
+    margin: 0 auto clamp(2.25rem, 5vw, 3.5rem);
+    max-width: 40rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.45;
+    color: var(--color-slate);
+    text-wrap: balance;
+  }
   #espaces { scroll-margin-top: var(--header-height); }
   .spaces-mosaic {
     display: grid;
@@ -187,11 +200,11 @@ const preparations = [
     transition: grid-template-rows 0.4s ease;
   }
   .spaces-mosaic-inner { min-height: 0; overflow: hidden; }
-  #espaces:target .spaces-mosaic,
   #espaces.is-open .spaces-mosaic,
   #espaces:has(.pillar-privatiser:hover) .spaces-mosaic,
-  #espaces:has(.pillar-privatiser:focus-within) .spaces-mosaic,
-  #espaces:has(.spaces-mosaic:hover) .spaces-mosaic {
+  #espaces:has(.pillar-privatiser:focus-visible) .spaces-mosaic,
+  #espaces:has(.spaces-mosaic:hover) .spaces-mosaic,
+  #espaces:has(.spaces-mosaic:focus-visible) .spaces-mosaic {
     grid-template-rows: 1fr;
   }
   .spaces-grid {
@@ -221,3 +234,47 @@ const preparations = [
   }
   .space-tile:hover .space-tile-name { background: linear-gradient(transparent, rgb(14 39 68 / 0.92)); }
 </style>
+
+<script>
+  const espacesSection = document.getElementById('espaces');
+  const pillarPrivatiser = espacesSection?.querySelector<HTMLAnchorElement>('.pillar-privatiser');
+  const otherPillars = espacesSection?.querySelectorAll<HTMLAnchorElement>('li > a:not(.pillar-privatiser)');
+
+  const revealSpaces = (scroll = false) => {
+    if (!espacesSection) return;
+    if (scroll) espacesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        espacesSection.classList.add('is-open');
+      });
+    });
+  };
+
+  if (location.hash === '#espaces') {
+    history.replaceState(null, '', location.pathname + location.search);
+    revealSpaces(true);
+  }
+
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#espaces') {
+      history.replaceState(null, '', location.pathname + location.search);
+      revealSpaces(true);
+    }
+  });
+
+  pillarPrivatiser?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const open = espacesSection?.classList.toggle('is-open');
+    if (!open) pillarPrivatiser.blur();
+  });
+
+  otherPillars?.forEach((p) => {
+    p.addEventListener('mouseenter', () => {
+      espacesSection?.classList.remove('is-open');
+    });
+  });
+
+  espacesSection?.addEventListener('mouseleave', () => {
+    espacesSection.classList.remove('is-open');
+  });
+</script>

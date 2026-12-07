@@ -274,7 +274,7 @@ const isActive = (item: (typeof navigation.main)[number]) => {
       toggle?.setAttribute('aria-expanded', 'true');
       closeAll(item);
       const mosaic = document.querySelector<HTMLElement>('#espaces');
-      if (!mosaic || location.hash === '#espaces') return;
+      if (!mosaic) return;
       if (item.dataset.navId === 'privatiser') {
         mosaic.classList.add('is-open');
         mosaic.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -287,11 +287,31 @@ const isActive = (item: (typeof navigation.main)[number]) => {
       if (!item.contains(e.relatedTarget as Node)) { item.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false'); }
     });
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); closeMobile(); } });
-  document.addEventListener('click', (e) => {
-    if (!(e.target as HTMLElement).closest('[data-main-nav], #espaces')) {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
       closeAll();
-      if (location.hash !== '#espaces') document.querySelector('#espaces')?.classList.remove('is-open');
+      closeMobile();
+      document.querySelector('#espaces')?.classList.remove('is-open');
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const espacesLink = target.closest<HTMLAnchorElement>('a[href$="#espaces"]');
+    const mosaic = document.querySelector<HTMLElement>('#espaces');
+    if (espacesLink && mosaic && !target.closest('.pillar-privatiser')) {
+      e.preventDefault();
+      closeAll();
+      closeMobile();
+      mosaic.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      requestAnimationFrame(() => mosaic.classList.add('is-open'));
+      if (location.hash === '#espaces') {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      return;
+    }
+    if (!target.closest('[data-main-nav], #espaces')) {
+      closeAll();
+      mosaic?.classList.remove('is-open');
     }
   });
 

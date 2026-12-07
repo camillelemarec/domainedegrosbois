@@ -1,0 +1,212 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/nav/Breadcrumb.astro';
+import Hero from '@/components/sections/Hero.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Img from '@/components/media/Img.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { ImageEntry } from '@/data/images';
+import { prestationsData, PHOTO_CREDIT_GLOBAL } from '@/data/lot1';
+import { localizePath, pick, useTranslations, type Lang } from '@/lib/i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'fr' } = Astro.props;
+const t = useTranslations(lang);
+const l = (path: string) => localizePath(path, lang);
+
+const devisHref = l('/privatiser/demande-de-devis/');
+const activitesHref = l('/decouvrir/centre-d-entrainement/#activites');
+
+const heroImage: ImageEntry = {
+  src: 'espaces/orangerie/Salle-de-rception-de-l-orangerie-JLL-LeTROT.jpeg',
+  alt: {
+    fr: 'Salle de réception de l’orangerie dressée pour un événement',
+    en: 'Orangery reception hall set for an event',
+  },
+  credit: 'JLL / LeTROT',
+  ratio: '21/9',
+};
+
+const pauseImage: ImageEntry = {
+  src: 'espaces/espace-affaires/Salle-de-sminaire-Domaine-de-Grosbois-en-configuration-runion-AP-LeTROT.jpg',
+  alt: {
+    fr: 'Salle de séminaire du Domaine de Grosbois',
+    en: 'Seminar room at Domaine de Grosbois',
+  },
+  credit: 'AP / LeTROT',
+  ratio: '21/9',
+};
+
+const gourmetImages: Record<string, ImageEntry> = {
+  'cafe-gourmand': {
+    src: 'espaces/orangerie/interieur-du-Jardin-de-l-orangerie.jpg',
+    alt: { fr: 'Jardin de l’orangerie', en: 'Orangery garden' },
+    ratio: '4/3',
+  },
+  'dejeuner-gastronomique': {
+    src: 'espaces/orangerie/Salle-de-rception-de-l-orangerie-JLL-LeTROT.jpeg',
+    alt: { fr: 'Table dressée dans l’orangerie', en: 'A table set in the orangery' },
+    credit: 'JLL / LeTROT',
+    ratio: '4/3',
+  },
+  'diner-chateau': {
+    src: 'musee-du-trot/Galerie-des-batailles-chateau-de-grosbois-JLL-LeTROT.jpg',
+    alt: { fr: 'Galerie des batailles du château', en: 'Gallery of Battles in the castle' },
+    credit: 'JLL / LeTROT',
+    ratio: '4/3',
+  },
+};
+---
+
+<BaseLayout lang={lang} title={t('pages.prestationsTitle')} description={t('pages.prestationsDescription')}>
+  <div class="container-site py-4">
+    <Breadcrumb
+      lang={lang}
+      items={[
+        { label: t('nav.privatiser'), href: '/#espaces' },
+        { label: t('pages.prestationsTitle') },
+      ]}
+    />
+  </div>
+
+  <Hero
+    image={heroImage}
+    lang={lang}
+    variant="short"
+    eyebrow={pick(prestationsData.eyebrow, lang)}
+    title={pick(prestationsData.title, lang)}
+    subtitle={pick(prestationsData.lead, lang)}
+  >
+    <a href={devisHref} class="btn btn-cta mt-6">
+      {pick(prestationsData.ctaBanner.primary, lang)}
+      <Icon name="arrow-right" size={18} />
+    </a>
+  </Hero>
+
+  <section class="section" id="formules" aria-labelledby="formules-titre">
+    <div class="container-site">
+      <SectionHeading
+        id="formules-titre"
+        eyebrow={pick(prestationsData.studyDays.eyebrow, lang)}
+        title={pick(prestationsData.studyDays.title, lang)}
+        lead={pick(prestationsData.studyDays.lead, lang)}
+      />
+
+      <h3>{pick(prestationsData.studyDays.includedTitle, lang)}</h3>
+      <ul class="mt-6 grid max-w-4xl gap-x-12 gap-y-3 sm:grid-cols-2">
+        {prestationsData.studyDays.includedItems.map((item) => (
+          <li class="flex items-start gap-3 text-nuit">
+            <Icon name="check" size={18} class="mt-1 shrink-0 text-bleu" />
+            <span>{pick(item, lang)}</span>
+          </li>
+        ))}
+      </ul>
+
+      <ul class="formula-grid">
+        {prestationsData.studyDays.formulas.map((formula) => (
+          <li>
+            <h3 class="font-display text-3xl">{pick(formula.name, lang)}</h3>
+            {formula.badge && (
+              <p class="mt-1 text-sm italic text-ardoise">{pick(formula.badge, lang)}</p>
+            )}
+            <div class="mt-5 space-y-4">
+              {formula.prices.map((price) => (
+                <p>
+                  <span class="font-display text-3xl text-bleu">{pick(price.amount, lang)}</span>
+                  {price.context && (
+                    <span class="mt-1 block text-sm text-ardoise">{pick(price.context, lang)}</span>
+                  )}
+                </p>
+              ))}
+            </div>
+            <p class="mt-5 text-nuit">{pick(formula.meal, lang)}</p>
+            <p class="mt-1 text-sm text-ardoise">{pick(formula.room, lang)}</p>
+            {formula.extraNote && (
+              <p class="mt-4 max-w-sm text-sm leading-relaxed text-ardoise">{pick(formula.extraNote, lang)}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Img image={pauseImage} lang={lang} ratio="21/9" class="max-h-[30rem] w-full" />
+
+  <section class="section bg-creme" id="conditions" aria-labelledby="conditions-titre">
+    <div class="container-site">
+      <h2 id="conditions-titre">{pick(prestationsData.studyDays.conditionsTitle, lang)}</h2>
+      <dl class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+        {prestationsData.studyDays.conditions.map((cond) => (
+          <div>
+            <dt class="font-display text-2xl text-nuit">{pick(cond.label, lang)}</dt>
+            <dd class="mt-2 max-w-md text-ardoise">{pick(cond.text, lang)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="gourmands" aria-labelledby="gourmands-titre">
+    <div class="container-site">
+      <SectionHeading
+        id="gourmands-titre"
+        eyebrow={pick(prestationsData.gourmetMoments.eyebrow, lang)}
+        title={pick(prestationsData.gourmetMoments.title, lang)}
+        lead={pick(prestationsData.gourmetMoments.lead, lang)}
+      />
+
+      <ul class="grid gap-x-8 gap-y-14 md:grid-cols-3">
+        {prestationsData.gourmetMoments.items.map((item) => (
+          <li>
+            {gourmetImages[item.id] && (
+              <Img image={gourmetImages[item.id]} lang={lang} ratio="4/3" class="w-full" />
+            )}
+            <h3 class="mt-5 font-display text-3xl">{pick(item.name, lang)}</h3>
+            <p class="mt-2 font-display text-2xl text-bleu">{pick(item.price, lang)}</p>
+            <p class="mt-4 text-ardoise">{pick(item.description, lang)}</p>
+            <p class="mt-3 text-sm text-nuit">{pick(item.details, lang)}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-12 max-w-3xl text-sm text-ardoise">{pick(prestationsData.gourmetMoments.minimumNotice, lang)}</p>
+      <p class="mt-8 text-xs text-ardoise">{pick(PHOTO_CREDIT_GLOBAL, lang)}</p>
+    </div>
+  </section>
+
+  <CtaBanner
+    title={pick(prestationsData.ctaBanner.title, lang)}
+    text={pick(prestationsData.ctaBanner.text, lang)}
+    actions={[
+      { label: pick(prestationsData.ctaBanner.primary, lang), href: devisHref, style: 'cta', icon: 'arrow-right' },
+      { label: pick(prestationsData.ctaBanner.secondary, lang), href: activitesHref, style: 'outline-light' },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .formula-grid {
+    display: grid;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .formula-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .formula-grid > li { padding: 2rem 0; }
+  .formula-grid > li + li { border-top: 1px solid var(--color-setf-blue-light); }
+  @media (min-width: 48rem) {
+    .formula-grid > li { padding: 2.5rem 2.5rem 2.5rem 0; }
+    .formula-grid > li + li { border-top: 0; }
+    .formula-grid > li:nth-child(even) {
+      padding-right: 0;
+      padding-left: 2.5rem;
+      border-left: 1px solid var(--color-setf-blue-light);
+    }
+    .formula-grid > li:nth-child(n + 3) {
+      border-top: 1px solid var(--color-setf-blue-light);
+    }
+  }
+</style>

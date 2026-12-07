@@ -14,7 +14,7 @@
         { "fr": "Orangerie", "en": "Orangery", "href": "/privatiser/espaces/orangerie/" },
         { "fr": "Piste couverte", "en": "Indoor track", "href": "/privatiser/espaces/piste-couverte/" },
         { "fr": "Espaces verts", "en": "Grounds", "href": "/privatiser/espaces/espaces-verts/" },
-        { "fr": "Prestations", "en": "Services", "href": "" },
+        { "fr": "Prestations", "en": "Services", "href": "/privatiser/prestations/" },
         { "fr": "Tournages & shootings", "en": "Film & photo shoots", "href": "" },
         { "fr": "Demander un devis", "en": "Request a quote", "href": "/privatiser/demande-de-devis/", "cta": true }
       ]
@@ -26,9 +26,9 @@
       "children": [
         { "fr": "Agenda & billetterie", "en": "Events & tickets", "href": "/agenda/" },
         { "fr": "Visiteurs individuels", "en": "Individual visitors", "href": "" },
-        { "fr": "Groupes adultes", "en": "Adult groups", "href": "" },
+        { "fr": "Groupes adultes", "en": "Adult groups", "href": "/visiter/groupes/" },
         { "fr": "Scolaires & enfants", "en": "Schools & children", "href": "/visiter/scolaires/" },
-        { "fr": "Entreprises & team-building", "en": "Companies & team-building", "href": "" },
+        { "fr": "Entreprises & team-building", "en": "Companies & team-building", "href": "/decouvrir/centre-d-entrainement/#activites" },
         { "fr": "Réserver une visite", "en": "Book a visit", "href": "/visiter/reserver/", "cta": true }
       ]
     },
@@ -38,7 +38,7 @@
       "href": "",
       "children": [
         { "fr": "Le château", "en": "The castle", "href": "" },
-        { "fr": "Le centre d'entraînement", "en": "The training centre", "href": "" },
+        { "fr": "Le centre d'entraînement", "en": "The training centre", "href": "/decouvrir/centre-d-entrainement/" },
         { "fr": "Le musée du trot", "en": "The trotting museum", "href": "" },
         { "fr": "Boutique LeTROT", "en": "LeTROT shop", "href": "https://boutique.letrot.com/", "external": true }
       ]

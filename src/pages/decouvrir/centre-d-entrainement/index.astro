@@ -1,0 +1,281 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/nav/Breadcrumb.astro';
+import Hero from '@/components/sections/Hero.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Img from '@/components/media/Img.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { ImageEntry } from '@/data/images';
+import { centreEntrainementData, PHOTO_CREDIT_GLOBAL } from '@/data/lot1';
+import { localizePath, pick, useTranslations, type Lang } from '@/lib/i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'fr' } = Astro.props;
+const t = useTranslations(lang);
+const l = (path: string) => localizePath(path, lang);
+
+const devisHref = l('/privatiser/demande-de-devis/');
+const groupesHref = l('/visiter/groupes/');
+const infosReglesHref = l('/infos-pratiques/#regles');
+
+const heroImage: ImageEntry = {
+  src: 'centre-entrainement/Pistes-des-qualifications-château-J.-M.PAROISSIEN.jpg',
+  alt: {
+    fr: 'Pistes d’entraînement des trotteurs et château au Domaine de Grosbois',
+    en: 'Trotting training tracks and castle at Domaine de Grosbois',
+  },
+  credit: 'J.-M. Paroissien',
+  ratio: '21/9',
+};
+
+const activityImages: Record<string, ImageEntry> = {
+  'cafe-piste': {
+    src: 'centre-entrainement/triodetrotteurssurlapistedesqualifications.jpg',
+    alt: { fr: 'Trotteurs à l’entraînement sur la piste', en: 'Trotters training on the track' },
+    ratio: '16/9',
+  },
+  'visite-centre': {
+    src: 'espaces/piste-couverte/ManegedegrosboisJLL-LETROT.jpg',
+    alt: { fr: 'Manège couvert du Domaine de Grosbois', en: 'Covered riding hall at Domaine de Grosbois' },
+    credit: 'JLL / LeTROT',
+    ratio: '16/9',
+  },
+  'rencontre-pro': {
+    src: 'espaces/espace-affaires/Cour-des-ferme-JLL-LeTROT.jpg',
+    alt: { fr: 'Cour de la ferme du domaine', en: 'Farm courtyard of the estate' },
+    credit: 'JLL / LeTROT',
+    ratio: '16/9',
+  },
+  'bapteme-roadcar': {
+    src: 'espaces/piste-couverte/Mange-aujourd-hui.jpg',
+    alt: { fr: 'Manège du Domaine de Grosbois', en: 'Riding hall at Domaine de Grosbois' },
+    ratio: '16/9',
+  },
+  'visite-chateau-musee': {
+    src: 'espaces/chateau/cour-d-honneur-du-chteau-JLL-LeTROT.jpg',
+    alt: { fr: 'Cour d’honneur du château', en: 'Castle courtyard' },
+    credit: 'JLL / LeTROT',
+    ratio: '16/9',
+  },
+  'enquete-chateau': {
+    src: 'musee-du-trot/Salon-des-chasseurs-JLL-LeTROT.jpg',
+    alt: { fr: 'Salon des chasseurs du château', en: 'Hunters’ salon in the castle' },
+    credit: 'JLL / LeTROT',
+    ratio: '16/9',
+  },
+  'visite-nature': {
+    src: 'espaces/espaces-verts/Infrastructure.jpg',
+    alt: { fr: 'Parc et pistes du domaine', en: 'Parkland and tracks of the estate' },
+    ratio: '16/9',
+  },
+  'coaching-equin': {
+    src: 'accueil/ChateaudeGrosboisetsulky.jpg',
+    alt: { fr: 'Sulky devant le château de Grosbois', en: 'A sulky in front of Grosbois castle' },
+    ratio: '16/9',
+  },
+};
+
+const hippiqueCards = centreEntrainementData.cards.filter((card) => card.category === 'hippique');
+const natureCards = centreEntrainementData.cards.filter((card) => card.category === 'nature');
+---
+
+<BaseLayout lang={lang} title={t('pages.centreTitle')} description={t('pages.centreDescription')}>
+  <div class="container-site py-4">
+    <Breadcrumb
+      lang={lang}
+      items={[
+        { label: t('nav.decouvrir') },
+        { label: t('pages.centreTitle') },
+      ]}
+    />
+  </div>
+
+  <Hero
+    image={heroImage}
+    lang={lang}
+    variant="short"
+    eyebrow={pick(centreEntrainementData.eyebrow, lang)}
+    title={pick(centreEntrainementData.title, lang)}
+    subtitle={pick(centreEntrainementData.lead, lang)}
+  >
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="#activites" class="btn btn-cta">
+        {pick(centreEntrainementData.activitiesIntro.title, lang)}
+        <Icon name="arrow-right" size={18} />
+      </a>
+      <a href={groupesHref} class="btn btn-outline-light">{t('pages.groupesTitle')}</a>
+    </div>
+  </Hero>
+
+  <section class="section" id="presentation" aria-labelledby="presentation-titre">
+    <div class="container-site">
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <SectionHeading
+            id="presentation-titre"
+            eyebrow={pick(centreEntrainementData.presentation.eyebrow, lang)}
+            title={pick(centreEntrainementData.presentation.title, lang)}
+          />
+          <p class="max-w-xl text-lg leading-relaxed text-encre">
+            {pick(centreEntrainementData.presentation.body, lang)}
+          </p>
+        </div>
+        <Img image="centre.piste" lang={lang} ratio="3/2" class="w-full" />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-bleu-clair bg-creme" aria-label={pick(centreEntrainementData.presentation.facilitiesTitle, lang)}>
+    <div class="container-site py-10">
+      <ul class="grid grid-cols-2 gap-8 lg:grid-cols-4">
+        {centreEntrainementData.presentation.highlights.map((item) => (
+          <li>
+            <p class="font-display text-4xl text-bleu">{item.value}</p>
+            <p class="mt-2 text-sm text-ardoise">{pick(item.label, lang)}</p>
+          </li>
+        ))}
+      </ul>
+      <h3 class="mt-12">{pick(centreEntrainementData.presentation.facilitiesTitle, lang)}</h3>
+      <ul class="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+        {centreEntrainementData.presentation.facilities.map((facility) => (
+          <li class="font-display text-xl text-nuit">{pick(facility, lang)}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div id="activites">
+    <section class="section !pb-0" aria-labelledby="activites-titre">
+      <div class="container-site">
+        <SectionHeading
+          id="activites-titre"
+          eyebrow={pick(centreEntrainementData.activitiesIntro.eyebrow, lang)}
+          title={pick(centreEntrainementData.activitiesIntro.title, lang)}
+          lead={pick(centreEntrainementData.activitiesIntro.lead, lang)}
+        />
+      </div>
+    </section>
+
+    <section class="section" id="hippiques" aria-labelledby="hippiques-titre">
+      <div class="container-site">
+        <SectionHeading
+          id="hippiques-titre"
+          eyebrow={pick(centreEntrainementData.hippiqueSection.eyebrow, lang)}
+          title={pick(centreEntrainementData.hippiqueSection.title, lang)}
+          lead={pick(centreEntrainementData.hippiqueSection.lead, lang)}
+        />
+        <ul class="grid gap-x-8 gap-y-16 md:grid-cols-2">
+          {hippiqueCards.map((card) => (
+            <li>
+              {activityImages[card.id] && (
+                <Img image={activityImages[card.id]} lang={lang} ratio="16/9" class="w-full" />
+              )}
+              <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-dore-fonce">{pick(card.eyebrow, lang)}</p>
+              <h3 class="mt-1 font-display text-3xl">{pick(card.title, lang)}</h3>
+              <p class="mt-3 font-display text-2xl text-bleu">{pick(card.price, lang)}</p>
+              <p class="mt-1 text-sm text-nuit">
+                {[card.duration && pick(card.duration, lang), card.threshold && pick(card.threshold, lang)].filter(Boolean).join(' · ')}
+              </p>
+              <p class="mt-4 text-ardoise">{pick(card.description, lang)}</p>
+              {card.groupRateNote && (
+                <p class="mt-4 text-sm text-nuit">
+                  {pick(card.groupRateNote, lang)}
+                  {card.groupLinkLabel && (
+                    <>
+                      {' '}
+                      <a href={groupesHref} class="font-semibold text-bleu underline underline-offset-4">
+                        {pick(card.groupLinkLabel, lang)}
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
+              <a href={devisHref} class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brique-fonce">
+                {card.quoteCta ? pick(card.quoteCta, lang) : pick(centreEntrainementData.ctaBanner.primary, lang)}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section bg-creme" id="nature-patrimoine" aria-labelledby="nature-titre">
+      <div class="container-site">
+        <SectionHeading
+          id="nature-titre"
+          eyebrow={pick(centreEntrainementData.natureSection.eyebrow, lang)}
+          title={pick(centreEntrainementData.natureSection.title, lang)}
+          lead={pick(centreEntrainementData.natureSection.lead, lang)}
+        />
+        <ul class="grid gap-x-8 gap-y-16 md:grid-cols-2">
+          {natureCards.map((card) => (
+            <li>
+              {activityImages[card.id] && (
+                <Img image={activityImages[card.id]} lang={lang} ratio="16/9" class="w-full" />
+              )}
+              <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-dore-fonce">{pick(card.eyebrow, lang)}</p>
+              <h3 class="mt-1 font-display text-3xl">{pick(card.title, lang)}</h3>
+              <p class="mt-3 font-display text-2xl text-bleu">{pick(card.price, lang)}</p>
+              <p class="mt-1 text-sm text-nuit">
+                {[card.duration && pick(card.duration, lang), card.threshold && pick(card.threshold, lang)].filter(Boolean).join(' · ')}
+              </p>
+              <p class="mt-4 text-ardoise">{pick(card.description, lang)}</p>
+              {card.groupRateNote && (
+                <p class="mt-4 text-sm text-nuit">
+                  {pick(card.groupRateNote, lang)}
+                  {card.groupLinkLabel && (
+                    <>
+                      {' '}
+                      <a href={groupesHref} class="font-semibold text-bleu underline underline-offset-4">
+                        {pick(card.groupLinkLabel, lang)}
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
+              <a href={devisHref} class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brique-fonce">
+                {card.quoteCta ? pick(card.quoteCta, lang) : pick(centreEntrainementData.ctaBanner.primary, lang)}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" id="consignes" aria-labelledby="consignes-titre">
+    <div class="container-site">
+      <SectionHeading
+        id="consignes-titre"
+        eyebrow={pick(centreEntrainementData.visitingRules.eyebrow, lang)}
+        title={pick(centreEntrainementData.visitingRules.title, lang)}
+        lead={pick(centreEntrainementData.visitingRules.lead, lang)}
+      />
+      <ul class="grid max-w-4xl gap-x-12 gap-y-4 md:grid-cols-2">
+        {centreEntrainementData.visitingRules.rules.map((rule) => (
+          <li class="flex items-start gap-3 text-nuit">
+            <Icon name="check" size={18} class="mt-1 shrink-0 text-bleu" />
+            <span>{pick(rule, lang)}</span>
+          </li>
+        ))}
+      </ul>
+      <a href={infosReglesHref} class="mt-8 inline-flex items-center gap-1.5 font-semibold text-bleu underline underline-offset-4">
+        {pick(centreEntrainementData.visitingRules.moreLinkLabel, lang)}
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <p class="mt-12 text-xs text-ardoise">{pick(PHOTO_CREDIT_GLOBAL, lang)}</p>
+    </div>
+  </section>
+
+  <CtaBanner
+    title={pick(centreEntrainementData.ctaBanner.title, lang)}
+    text={pick(centreEntrainementData.ctaBanner.text, lang)}
+    actions={[
+      { label: pick(centreEntrainementData.ctaBanner.primary, lang), href: devisHref, style: 'cta', icon: 'arrow-right' },
+      { label: pick(centreEntrainementData.ctaBanner.secondary, lang), href: groupesHref, style: 'outline-light' },
+    ]}
+  />
+</BaseLayout>

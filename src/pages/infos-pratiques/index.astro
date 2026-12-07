@@ -1,17 +1,292 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/nav/Breadcrumb.astro';
-import { useTranslations, type Lang } from '@/lib/i18n';
+import Hero from '@/components/sections/Hero.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Img from '@/components/media/Img.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { ImageEntry } from '@/data/images';
+import { infosPratiquesData, PHOTO_CREDIT_GLOBAL } from '@/data/lot1';
+import { localizePath, pick, useTranslations, type Lang } from '@/lib/i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'fr' } = Astro.props;
 const t = useTranslations(lang);
+const l = (path: string) => localizePath(path, lang);
+
+const devisHref = l('/privatiser/demande-de-devis/');
+const visiteHref = l('/visiter/reserver/');
+
+const aerial: ImageEntry = {
+  src: 'espaces/espaces-verts/Infrastructure.jpg',
+  alt: {
+    fr: 'Vue aérienne des pistes et du château au Domaine de Grosbois',
+    en: 'Aerial view of the tracks and castle at Domaine de Grosbois',
+  },
+  credit: 'LeTROT',
+  ratio: '21/9',
+};
+
+const cour: ImageEntry = {
+  src: 'espaces/chateau/cour-d-honneur-du-chteau-JLL-LeTROT.jpg',
+  alt: {
+    fr: 'Cour d’honneur du château de Grosbois',
+    en: 'Main courtyard of Grosbois castle',
+  },
+  credit: 'JLL / LeTROT',
+  ratio: '4/3',
+};
 ---
 
 <BaseLayout lang={lang} title={t('pages.infoTitle')} description={t('pages.infoDescription')}>
-  <div class="container-site py-10">
+  <div class="container-site py-4">
     <Breadcrumb lang={lang} items={[{ label: t('pages.infoTitle') }]} />
-    <h1 class="mt-8">{t('pages.infoTitle')}</h1>
-    <p class="lede mt-4 max-w-2xl text-ardoise">{t('pages.infoLead')}</p>
   </div>
+
+  <Hero
+    image="chateau.facade-cour"
+    lang={lang}
+    variant="short"
+    eyebrow={pick(infosPratiquesData.eyebrow, lang)}
+    title={pick(infosPratiquesData.title, lang)}
+    subtitle={pick(infosPratiquesData.lead, lang)}
+  >
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={devisHref} class="btn btn-cta">
+        {pick(infosPratiquesData.ctaProject, lang)}
+        <Icon name="arrow-right" size={18} />
+      </a>
+      <a href={visiteHref} class="btn btn-outline-light">
+        {pick(infosPratiquesData.ctaVisit, lang)}
+      </a>
+    </div>
+  </Hero>
+
+  <section class="section" id="acces" aria-labelledby="acces-titre">
+    <div class="container-site">
+      <SectionHeading
+        id="acces-titre"
+        eyebrow={pick(infosPratiquesData.eyebrow, lang)}
+        title={pick(infosPratiquesData.anchors.acces, lang)}
+      />
+
+      <p class="text-sm font-semibold uppercase tracking-[0.14em] text-dore-fonce">
+        {pick(infosPratiquesData.roadAccess.gpsLabel, lang)}
+      </p>
+      <p class="mt-2 max-w-3xl font-display text-3xl text-nuit md:text-4xl">
+        {infosPratiquesData.roadAccess.gpsAddress}
+      </p>
+      <p class="mt-4 flex max-w-2xl items-start gap-3 text-sm text-nuit">
+        <Icon name="info" size={18} class="mt-0.5 shrink-0 text-bleu" />
+        <span>
+          <span class="font-semibold">{pick(infosPratiquesData.roadAccess.homonymWarningTitle, lang)}. </span>
+          {pick(infosPratiquesData.roadAccess.homonymWarningText, lang)}
+        </span>
+      </p>
+
+      <div class="mt-14 grid gap-14 md:grid-cols-2 md:gap-20">
+        <div>
+          <h3>{pick(infosPratiquesData.roadAccess.fromParisTitle, lang)}</h3>
+          <ol class="route-steps">
+            {infosPratiquesData.roadAccess.fromParisSteps.map((step, index) => (
+              <li>
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span>{pick(step, lang)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h3>{pick(infosPratiquesData.roadAccess.fromProvinceTitle, lang)}</h3>
+          <ol class="route-steps">
+            {infosPratiquesData.roadAccess.fromProvinceSteps.map((step, index) => (
+              <li>
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span>{pick(step, lang)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="mt-16 border-t border-bleu-clair pt-12">
+        <h3>{pick(infosPratiquesData.transitAndPedestrian.title, lang)}</h3>
+        <dl class="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+          {infosPratiquesData.transitAndPedestrian.items.map((item) => (
+            <div>
+              <dt class="font-display text-2xl text-nuit">{pick(item.label, lang)}</dt>
+              <dd class="mt-2 max-w-md text-ardoise">
+                {pick(item.text, lang)}
+                {item.url && (
+                  <>
+                    {' '}
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-semibold text-bleu underline underline-offset-4"
+                    >
+                      {item.urlLabel}
+                    </a>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Img image={aerial} lang={lang} ratio="21/9" class="max-h-[32rem] w-full" />
+
+  <section class="section bg-creme" id="regles" aria-labelledby="regles-titre">
+    <div class="container-site">
+      <SectionHeading
+        id="regles-titre"
+        eyebrow={pick(infosPratiquesData.safetyRules.eyebrow, lang)}
+        title={pick(infosPratiquesData.safetyRules.title, lang)}
+        lead={pick(infosPratiquesData.safetyRules.lead, lang)}
+      />
+      <ul class="grid gap-x-16 gap-y-5 md:grid-cols-2">
+        {infosPratiquesData.safetyRules.rules.map((rule) => (
+          <li class="flex items-start gap-3 text-nuit">
+            <Icon name="check" size={18} class="mt-1 shrink-0 text-bleu" />
+            <span>{pick(rule, lang)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="coordonnees" aria-labelledby="coordonnees-titre">
+    <div class="container-site">
+      <SectionHeading
+        id="coordonnees-titre"
+        eyebrow={pick(infosPratiquesData.contacts.eyebrow, lang)}
+        title={pick(infosPratiquesData.contacts.title, lang)}
+        lead={pick(infosPratiquesData.contacts.lead, lang)}
+      />
+
+      <h3>{pick(infosPratiquesData.contacts.addressesTitle, lang)}</h3>
+      <div class="mt-8 grid gap-10 md:grid-cols-2 md:gap-16">
+        {infosPratiquesData.contacts.addresses.map((addr) => (
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.12em] text-dore-fonce">{pick(addr.role, lang)}</p>
+            <address class="mt-3 font-display text-2xl not-italic leading-snug text-nuit md:text-3xl">
+              {addr.lines.map((line) => (
+                <span class="block">{line}</span>
+              ))}
+            </address>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-nuit text-white" aria-label={pick(infosPratiquesData.contacts.title, lang)}>
+    <div class="container-site grid gap-12 py-14 md:grid-cols-2 md:gap-16 md:py-16">
+      {infosPratiquesData.contacts.channels.map((ch) => (
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.14em] text-dore">{pick(ch.scope, lang)}</p>
+          {'contactName' in ch && ch.contactName && (
+            <p class="mt-3 font-display text-3xl text-white">{ch.contactName}</p>
+          )}
+          <ul class="mt-6 space-y-3 text-lg">
+            <li>
+              <a href={ch.phones[0]?.href} class="font-display text-2xl text-white no-underline hover:underline">
+                {ch.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${ch.email}`} class="break-all text-white/90 underline underline-offset-4">
+                {ch.email}
+              </a>
+            </li>
+            {'website' in ch && ch.website && (
+              <li class="text-white/75">{ch.website}</li>
+            )}
+          </ul>
+          <a href={l(ch.ctaHref)} class="btn btn-cta mt-8">
+            {pick(ch.ctaLabel, lang)}
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="plan" aria-labelledby="plan-titre">
+    <div class="container-site">
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <Img image={cour} lang={lang} ratio="4/3" class="w-full" />
+        <div>
+          <SectionHeading
+            id="plan-titre"
+            eyebrow={pick(infosPratiquesData.planSection.eyebrow, lang)}
+            title={pick(infosPratiquesData.planSection.title, lang)}
+            lead={pick(infosPratiquesData.planSection.text, lang)}
+          />
+          <ul class="space-y-3">
+            {infosPratiquesData.planSection.legend.map((item) => (
+              <li class="font-display text-2xl text-nuit">{pick(item.label, lang)}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-16 max-w-3xl border-t border-bleu-clair pt-8">
+        <p class="text-sm font-semibold uppercase tracking-[0.12em] text-dore-fonce">
+          {pick(infosPratiquesData.contacts.hippodromesNote.badge, lang)}
+        </p>
+        <h3 class="mt-2">{pick(infosPratiquesData.contacts.hippodromesNote.title, lang)}</h3>
+        <p class="mt-3 text-ardoise">{pick(infosPratiquesData.contacts.hippodromesNote.text, lang)}</p>
+        <p class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href={infosPratiquesData.contacts.hippodromesNote.phoneHref} class="font-display text-2xl text-nuit no-underline hover:underline">
+            {infosPratiquesData.contacts.hippodromesNote.phoneDisplay}
+          </a>
+          <a
+            href={infosPratiquesData.contacts.hippodromesNote.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-bleu underline underline-offset-4"
+          >
+            {infosPratiquesData.contacts.hippodromesNote.externalLabel}
+          </a>
+        </p>
+      </div>
+
+      <p class="mt-10 text-xs text-ardoise">{pick(PHOTO_CREDIT_GLOBAL, lang)}</p>
+    </div>
+  </section>
+
+  <CtaBanner
+    title={pick(infosPratiquesData.contacts.eyebrow, lang)}
+    text={pick(infosPratiquesData.lead, lang)}
+    actions={[
+      { label: pick(infosPratiquesData.ctaProject, lang), href: devisHref, style: 'cta', icon: 'arrow-right' },
+      { label: pick(infosPratiquesData.ctaVisit, lang), href: visiteHref, style: 'outline-light' },
+    ]}
+  />
 </BaseLayout>
+
+<style>
+  .route-steps {
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .route-steps li {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .route-steps li + li { margin-top: 1.25rem; }
+  .route-steps li > span:first-child {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-gold-dark);
+  }
+</style>
