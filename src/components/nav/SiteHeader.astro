@@ -1,11 +1,8 @@
 ---
 /**
- * Header global (p.9, p.10 ; benchmark enseignements 1 et 2) :
- * barre principale sticky avec logo (lien accueil), 6 onglets à sous-menus,
- * recherche et DOUBLE CTA permanent
- * « Billetterie » / « Réserver ». Téléphone et tablette : logo, Billetterie, burger ;
- * le panneau reprend les deux CTA en tête. L’ordinateur (pointeur fin, large écran)
- * conserve la barre actuelle.
+ * Header sticky : logo centré, Billetterie et Contact, puis les rubriques.
+ * Les rubriques à enfants ouvrent une barre de sous-navigation dans le header,
+ * pas un panneau blanc sur la photo. Téléphone et tablette : logo et burger.
  */
 import navigation from '@/data/navigation.json';
 import site from '@/data/site.json';
@@ -27,13 +24,14 @@ const pathOnly = (href: string) => {
   if (!path || path === '/') return '';
   return path.endsWith('/') ? path : `${path}/`;
 };
-const isActive = (item: (typeof navigation.main)[number]) => {
-  const current = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
-  return [item.href, ...item.children.map((child) => child.href)].some((href) => {
-    const path = pathOnly(href);
-    return path !== '' && current.startsWith(path);
-  });
+const current = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const isCurrentPath = (href: string) => {
+  const path = pathOnly(href);
+  return path !== '' && current.startsWith(path);
 };
+const isActive = (item: (typeof navigation.main)[number]) =>
+  [item.href, ...item.children.map((child) => child.href)].some((href) => isCurrentPath(href));
+const withChildren = navigation.main.filter((item) => item.children.length > 0);
 ---
 
 <header class="site-header" data-header>
@@ -52,7 +50,7 @@ const isActive = (item: (typeof navigation.main)[number]) => {
       <LangFlag lang={lang} />
       <button
         type="button"
-        class="menu-toggle grid h-11 w-11 place-items-center rounded-sm text-white hover:bg-white/15"
+        class="menu-toggle grid h-11 w-11 place-items-center text-white hover:bg-white/15"
         aria-label={t('a11y.openMenu')}
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -66,74 +64,70 @@ const isActive = (item: (typeof navigation.main)[number]) => {
   <nav class="main-nav" aria-label={t('a11y.mainNav')} data-main-nav>
       <ul class="flex items-stretch gap-0.5">
         {navigation.main.map((item) => (
-          <li class="relative" data-nav-id={item.id} data-nav-item={item.children.length ? '' : undefined}>
+          <li data-nav-id={item.id} data-nav-item={item.children.length ? '' : undefined}>
             {item.children.length === 0 ? (
               <a
                 href={l(item.href)}
                 class:list={[
-                  'nav-link inline-flex h-12 items-center rounded-sm px-3 text-[0.95rem] font-medium text-white hover:bg-white/15',
+                  'nav-link inline-flex h-12 items-center px-3 text-[0.95rem] font-medium text-white hover:bg-white/15',
                   isActive(item) && 'nav-link-active',
                 ]}
               >
                 {t(item.label)}
               </a>
             ) : (
-              <>
-                <button
-                  type="button"
-                  class:list={[
-                    'nav-link inline-flex h-12 items-center gap-1 rounded-sm px-3 text-[0.95rem] font-medium text-white hover:bg-white/15',
-                    item.highlight && 'font-semibold',
-                    isActive(item) && 'nav-link-active',
-                  ]}
-                  aria-expanded="false"
-                  aria-controls={`submenu-${item.id}`}
-                  data-nav-toggle
-                >
-                  {t(item.label)}
-                  <Icon name="chevron-down" size={16} class="transition-transform" />
-                </button>
-                <div id={`submenu-${item.id}`} class="submenu absolute left-1/2 top-full z-50 hidden w-72 -translate-x-1/2 pt-2" data-nav-panel>
-                  <ul class="rounded-md border border-bleu-clair bg-white p-2 shadow-lg">
-                    {item.children.map((child) => (
-                      <li>
-                        {child.href ? (
-                          <a
-                            href={child.external ? child.href : l(child.href)}
-                            target={child.external ? '_blank' : undefined}
-                            rel={child.external ? 'noopener' : undefined}
-                            class:list={[
-                              'flex items-center justify-between rounded-sm px-3 py-2 text-sm text-encre hover:bg-bleu-clair/50 hover:text-bleu',
-                              child.heading && 'font-semibold text-nuit',
-                              child.cta && 'mt-1 font-semibold text-brique-fonce',
-                            ]}
-                          >
-                            <span>{child[lang] ?? child.fr}</span>
-                            {child.external && <Icon name="external" size={14} label={t('a11y.externalLink')} />}
-                            {child.cta && <Icon name="arrow-right" size={14} />}
-                          </a>
-                        ) : (
-                          <span class="flex items-center justify-between gap-3 rounded-sm px-3 py-2 text-sm text-ardoise">
-                            <span>{child[lang] ?? child.fr}</span>
-                            <span class="shrink-0 text-xs">{t('common.outOfPrototype')}</span>
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </>
+              <button
+                type="button"
+                class:list={[
+                  'nav-link inline-flex h-12 items-center gap-1 px-3 text-[0.95rem] font-medium text-white hover:bg-white/15',
+                  item.highlight && 'font-semibold',
+                  isActive(item) && 'nav-link-active',
+                ]}
+                aria-expanded="false"
+                aria-controls={`submenu-${item.id}`}
+                data-nav-toggle
+              >
+                {t(item.label)}
+                <Icon name="chevron-down" size={16} class="transition-transform" />
+              </button>
             )}
           </li>
         ))}
       </ul>
+      {withChildren.map((item) => (
+        <div id={`submenu-${item.id}`} class="subnav" data-nav-panel={item.id} hidden>
+          <ul>
+            {item.children.map((child) => (
+              <li>
+                {child.href ? (
+                  <a
+                    href={child.external ? child.href : l(child.href)}
+                    target={child.external ? '_blank' : undefined}
+                    rel={child.external ? 'noopener' : undefined}
+                    class:list={['subnav-link', !child.external && isCurrentPath(child.href) && 'is-current']}
+                  >
+                    <span>{child[lang] ?? child.fr}</span>
+                    {child.external && <Icon name="external" size={14} label={t('a11y.externalLink')} />}
+                    {child.cta && <Icon name="arrow-right" size={14} />}
+                  </a>
+                ) : (
+                  <span class="subnav-link is-muted">
+                    <span>{child[lang] ?? child.fr}</span>
+                    <span class="subnav-note">{t('common.outOfPrototype')}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
   </nav>
 
   {/* Menu mobile */}
   <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 hidden flex-col bg-white" data-mobile-menu role="dialog" aria-modal="true" aria-label={t('a11y.mainNav')}>
     <div class="flex items-center justify-between border-b border-bleu-clair px-4" style="min-height: var(--header-height)">
       <a href={l('/')} class="flex h-12 items-center"><Logo lang={lang} /></a>
-      <button type="button" class="grid h-11 w-11 place-items-center rounded-sm text-nuit hover:bg-bleu-clair/60" aria-label={t('a11y.closeMenu')} data-mobile-close>
+      <button type="button" class="grid h-11 w-11 place-items-center text-nuit hover:bg-bleu-clair/60" aria-label={t('a11y.closeMenu')} data-mobile-close>
         <Icon name="x" size={26} />
       </button>
     </div>
@@ -228,15 +222,47 @@ const isActive = (item: (typeof navigation.main)[number]) => {
     box-shadow: 0 10px 24px rgb(8 22 40 / 0.18);
   }
   .logo-plate :global(img) { width: 4.6rem; height: 4.6rem; object-fit: contain; }
-  .main-nav { display: none; justify-content: center; padding-bottom: 0.35rem; }
+  .main-nav { display: none; flex-direction: column; align-items: center; }
+  .main-nav > ul { padding-bottom: 0.35rem; }
   .nav-link {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     font-size: 0.78rem !important;
+    border-radius: 0;
   }
-  .nav-link, .menu-toggle { transition: background-color .2s ease; }
+  .nav-link, .menu-toggle { transition: background-color .2s ease; border-radius: 0; }
   .nav-link-active { box-shadow: inset 0 -3px 0 var(--color-brick); }
-  [data-nav-item].is-open .submenu { display: block; }
+  .subnav {
+    width: 100%;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    background: var(--color-setf-navy);
+  }
+  .subnav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.15rem 1.35rem;
+    margin: 0;
+    padding: 0.35rem var(--container-pad) 0.55rem;
+    list-style: none;
+  }
+  .subnav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.05rem;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .subnav-link:hover,
+  .subnav-link.is-current { box-shadow: inset 0 -2px 0 var(--color-brick); color: #fff; }
+  .subnav-link.is-muted { color: rgb(255 255 255 / 0.55); cursor: default; }
+  .subnav-link.is-muted:hover { box-shadow: none; }
+  .subnav-note { font-size: 0.62rem; letter-spacing: 0.08em; }
   [data-nav-item].is-open [data-nav-toggle] svg { transform: rotate(180deg); }
   [data-nav-item].is-open [data-nav-toggle] { background: rgb(255 255 255 / 0.16); }
   .mobile-menu.is-open { display: flex; }
@@ -253,26 +279,33 @@ const isActive = (item: (typeof navigation.main)[number]) => {
 </style>
 
 <script>
-  // Sous-menus desktop : clic / clavier, fermeture Échap et clic extérieur.
+  // Sous-navigation desktop : barre dans le header, fermeture Échap et clic extérieur.
+  const nav = document.querySelector<HTMLElement>('[data-main-nav]');
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-item]'));
-  const closeAll = (except?: HTMLElement) => {
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-panel]'));
+  let openedByPointer = false;
+  const sync = (openItem?: HTMLElement) => {
     items.forEach((it) => {
-      if (it === except) return;
-      it.classList.remove('is-open');
-      it.querySelector('[data-nav-toggle]')?.setAttribute('aria-expanded', 'false');
+      const open = it === openItem;
+      it.classList.toggle('is-open', open);
+      it.querySelector('[data-nav-toggle]')?.setAttribute('aria-expanded', String(open));
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.navPanel !== openItem?.dataset.navId;
     });
   };
   items.forEach((item) => {
     const toggle = item.querySelector<HTMLButtonElement>('[data-nav-toggle]');
     toggle?.addEventListener('click', () => {
-      const open = item.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
-      closeAll(item);
+      if (openedByPointer) {
+        openedByPointer = false;
+        return;
+      }
+      sync(item.classList.contains('is-open') ? undefined : item);
     });
     item.addEventListener('mouseenter', () => {
-      item.classList.add('is-open');
-      toggle?.setAttribute('aria-expanded', 'true');
-      closeAll(item);
+      openedByPointer = true;
+      sync(item);
       const mosaic = document.querySelector<HTMLElement>('#espaces');
       if (!mosaic) return;
       if (item.dataset.navId === 'privatiser') {
@@ -282,14 +315,20 @@ const isActive = (item: (typeof navigation.main)[number]) => {
         mosaic.classList.remove('is-open');
       }
     });
-    item.addEventListener('mouseleave', () => { item.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false'); });
-    item.addEventListener('focusout', (e) => {
-      if (!item.contains(e.relatedTarget as Node)) { item.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false'); }
-    });
+  });
+  nav?.querySelectorAll<HTMLElement>(':scope > ul > li:not([data-nav-item])').forEach((entry) => {
+    entry.addEventListener('mouseenter', () => sync());
+  });
+  nav?.addEventListener('mouseleave', () => {
+    openedByPointer = false;
+    sync();
+  });
+  nav?.addEventListener('focusout', (e) => {
+    if (!nav.contains(e.relatedTarget as Node)) sync();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeAll();
+      sync();
       closeMobile();
       document.querySelector('#espaces')?.classList.remove('is-open');
     }
@@ -300,7 +339,7 @@ const isActive = (item: (typeof navigation.main)[number]) => {
     const mosaic = document.querySelector<HTMLElement>('#espaces');
     if (espacesLink && mosaic && !target.closest('.pillar-privatiser')) {
       e.preventDefault();
-      closeAll();
+      sync();
       closeMobile();
       mosaic.scrollIntoView({ behavior: 'smooth', block: 'start' });
       requestAnimationFrame(() => mosaic.classList.add('is-open'));
@@ -310,7 +349,7 @@ const isActive = (item: (typeof navigation.main)[number]) => {
       return;
     }
     if (!target.closest('[data-main-nav], #espaces')) {
-      closeAll();
+      sync();
       mosaic?.classList.remove('is-open');
     }
   });
