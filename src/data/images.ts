@@ -43,10 +43,10 @@ export const images = {
 
   // --- Accueil ---------------------------------------------------------------
   'accueil.hero': {
-    src: 'chateau/20160809_154103JLL_8989.jpg',
+    src: 'chateau/DJI_0026.JPG',
     alt: {
-      fr: 'Façade du château de Grosbois',
-      en: 'Facade of the Grosbois castle',
+      fr: 'Vue aérienne du château de Grosbois',
+      en: 'Aerial view of the Grosbois castle',
     },
     credit: CREDIT_TODO,
     ratio: '21/9',
