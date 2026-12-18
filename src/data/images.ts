@@ -26,7 +26,7 @@ const CREDIT_TODO = '[À COMPLÉTER]';
 export const images = {
   // --- Logos -----------------------------------------------------------------
   'logo.grosbois': {
-    src: 'logo/logo-grosbois-2023.svg',
+    src: "logo/LOGO GROSBOIS 2026 BLEU BLANC ROUGE cha\u0302teau gris copie-1.gif",
     alt: { fr: 'Domaine de Grosbois, retour à l’accueil', en: 'Domaine de Grosbois, back to home' },
     ratio: 'auto',
   },

@@ -24,8 +24,10 @@ interface Props {
   objectPosition?: string;
   /** Classes du surtitre. Blanc sur la photo des visites de groupe. */
   eyebrowClass?: string;
+  /** Classes du titre. Charm sur l’accueil. */
+  titleClass?: string;
 }
-const { image, lang, variant = 'short', eyebrow, title, subtitle, align = 'left', split = false, scrollTo, scrollLabel, class: className = '', objectPosition, eyebrowClass = '!text-dore' } = Astro.props;
+const { image, lang, variant = 'short', eyebrow, title, subtitle, align = 'left', split = false, scrollTo, scrollLabel, class: className = '', objectPosition, eyebrowClass = '!text-dore', titleClass = '' } = Astro.props;
 ---
 
 <section class:list={['hero relative isolate flex flex-col overflow-hidden bg-nuit text-white', variant === 'full' ? 'hero-full' : 'hero-short', className]}>
@@ -35,7 +37,7 @@ const { image, lang, variant = 'short', eyebrow, title, subtitle, align = 'left'
     {eyebrow && <p class:list={['eyebrow', eyebrowClass]}>{eyebrow}</p>}
     {split ? (
       <div class="mt-2 grid items-end gap-8 lg:grid-cols-2 lg:gap-16">
-        <h1 class="hero-title max-w-3xl !text-white drop-shadow-[0_2px_12px_rgba(2,30,65,0.5)]">{title}</h1>
+        <h1 class:list={['hero-title max-w-3xl !text-white drop-shadow-[0_2px_12px_rgba(2,30,65,0.5)]', titleClass]}>{title}</h1>
         <div class="lg:justify-self-end lg:text-right">
           {subtitle && <p class="lede max-w-xl text-white/90 drop-shadow-[0_1px_8px_rgba(2,30,65,0.6)] lg:ml-auto">{subtitle}</p>}
           <div class="lg:flex lg:justify-end">
@@ -45,7 +47,7 @@ const { image, lang, variant = 'short', eyebrow, title, subtitle, align = 'left'
       </div>
     ) : (
       <div class:list={['flex flex-col', align === 'center' && 'items-center']}>
-        <h1 class="mt-2 max-w-3xl !text-white drop-shadow-[0_2px_12px_rgba(2,30,65,0.5)]">{title}</h1>
+        <h1 class:list={['mt-2 max-w-3xl !text-white drop-shadow-[0_2px_12px_rgba(2,30,65,0.5)]', titleClass]}>{title}</h1>
         {subtitle && <p class="lede mt-4 max-w-2xl text-white/90 drop-shadow-[0_1px_8px_rgba(2,30,65,0.6)]">{subtitle}</p>}
         <slot />
       </div>
@@ -64,6 +66,13 @@ const { image, lang, variant = 'short', eyebrow, title, subtitle, align = 'left'
   @media (max-width: 40rem) { .hero-full { min-height: 34rem; } }
   @media (min-width: 64rem) {
     .hero-title { transform: translateY(-180px); }
+  }
+  .hero-charm {
+    font-family: Charm, cursive;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
   }
   .scroll-cue {
     position: absolute;

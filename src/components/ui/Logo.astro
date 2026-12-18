@@ -1,7 +1,6 @@
 ---
 /**
- * Logo du Domaine : utilise `logo/logo-grosbois-2023.svg` si présent, sinon un logotype
- * typographique provisoire (DOMAINE en linéale / GROSBOIS en garalde, cf. charte 2015 p.6).
+ * Logo du Domaine (écusson 2026). Repli typographique si le fichier est absent.
  */
 import { resolveImage } from '@/lib/images';
 import { mediaUrl } from '@/lib/media';
@@ -20,7 +19,7 @@ const light = variant === 'light';
 ---
 
 {logo.exists ? (
-  <img src={logo.url} alt={logo.altText} class:list={['h-full w-auto', className]} width="180" height="56" />
+  <img src={logo.url} alt={logo.altText} class:list={['logo-mark', size === 'lg' && 'is-lg', className]} width="512" height="512" />
 ) : (
   <span class:list={['logo-wordmark inline-flex items-center gap-2.5', size === 'lg' && 'logo-lg', className]} role="img" aria-label={logo.altText}>
     <img src={mediaUrl('images/logo/logogb.png')} alt="" class="logo-mark" width={size === 'lg' ? 72 : 40} height={size === 'lg' ? 72 : 40} />
@@ -35,6 +34,7 @@ const light = variant === 'light';
 
 <style>
   .logo-mark { width: 2.75rem; height: 2.75rem; flex: none; object-fit: contain; }
+  .logo-mark.is-lg,
   .logo-lg .logo-mark { width: 4.75rem; height: 4.75rem; }
   .logo-lg { gap: 0.85rem; }
 </style>

@@ -73,5 +73,5 @@
   --shadow-md: 0 8px 24px rgb(2 30 65 / 0.12);
   --shadow-lg: 0 20px 48px rgb(2 30 65 / 0.18);
   --tap-target: 2.75rem;       /* 44px : cibles tactiles */
-  --header-height: 8.75rem;
+  --header-height: 5.5rem;
 }

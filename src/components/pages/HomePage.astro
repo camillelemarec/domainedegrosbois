@@ -1,7 +1,7 @@
 ---
 /**
  * Accueil calé sur la maquette : hero centré, trois piliers côte à côte,
- * préparer sa venue, actualités sur fond marine, newsletter, grilles.
+ * préparer sa venue, sulky, actualités sur fond marine, newsletter.
  */
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -10,6 +10,7 @@ import EventCard from '@/components/cards/EventCard.astro';
 import Img from '@/components/media/Img.astro';
 import Icon from '@/components/ui/Icon.astro';
 import NewsletterForm from '@/components/forms/NewsletterForm.astro';
+import { mediaUrl } from '@/lib/media';
 import site from '@/data/site.json';
 import { eventStillCurrent } from '@/lib/events';
 import { localizePath, useTranslations, type Lang } from '@/lib/i18n';
@@ -78,6 +79,7 @@ const preparations = [
     align="center"
     objectPosition="center 42%"
     title={site.name}
+    titleClass="hero-charm"
   >
     <a href="#piliers" class="btn btn-cta btn-banner mt-8">{t('home.heroCta')}<Icon name="arrow-right" size={18} /></a>
   </Hero>
@@ -113,7 +115,7 @@ const preparations = [
     </div>
   </section>
 
-  <section class="section !pt-0" id="decouvrir" aria-labelledby="preparer-titre">
+  <section class="section home-before-news !pt-0" id="decouvrir" aria-labelledby="preparer-titre">
     <div class="container-site text-center">
       <h2 id="preparer-titre">{t('home.prepareTitle')}</h2>
       <p class="section-lead mx-auto">{t('home.prepareLead')}</p>
@@ -130,7 +132,8 @@ const preparations = [
     </div>
   </section>
 
-  <section class="section bg-nuit text-white" id="privatiser" aria-labelledby="actus-titre">
+  <section class="section home-news bg-nuit text-white" id="privatiser" aria-labelledby="actus-titre">
+    <div class="home-horse" style={`--horse: url('${mediaUrl('images/logo/chevalsilhouette.png')}')`} aria-hidden="true"></div>
     <div class="container-site">
       <div class="text-center">
         <h2 id="actus-titre" class="!text-white">{t('home.newsTitle')}</h2>
@@ -143,15 +146,6 @@ const preparations = [
   </section>
 
   <NewsletterForm lang={lang} layout="center" />
-
-  <section aria-label={lang === 'fr' ? 'Grilles du domaine' : 'Estate gates'}>
-    <Img
-      image="chateau.facade-cour"
-      lang={lang}
-      ratio="21/9"
-      class="max-h-[28rem] w-full"
-    />
-  </section>
 </BaseLayout>
 
 <style>
@@ -184,7 +178,29 @@ const preparations = [
     text-decoration: none;
   }
   .home-prepare-link:hover { color: var(--color-brick-dark); }
-  .home-pillars { padding-top: clamp(1.75rem, 4vw, 2.75rem); }
+  .home-before-news,
+  .home-news {
+    /* Même hauteur que la silhouette du château (20,5rem × 128/329). */
+    --crest-h: calc(min(20.5rem, 72vw) * 128 / 329);
+  }
+  .home-before-news {
+    padding-bottom: calc(var(--crest-h) * 0.89 + 1.25rem);
+  }
+  /* Sulky, même bleu nuit que le bandeau des actualités, sabots noyés dans le bleu. */
+  .home-news { position: relative; }
+  .home-horse {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    z-index: 2;
+    height: var(--crest-h);
+    width: calc(var(--crest-h) * 2149 / 1475);
+    pointer-events: none;
+    background: var(--color-nuit);
+    transform: translate(-50%, 11%);
+    -webkit-mask: var(--horse) center / contain no-repeat;
+    mask: var(--horse) center / contain no-repeat;
+  }
   .home-tagline {
     margin: 0 auto clamp(2.25rem, 5vw, 3.5rem);
     max-width: 40rem;
